@@ -9,8 +9,18 @@ Pokaže tri stvari iz vsakdana performance e-commerca:
 3. **Preverjanje namesto zaupanja**: audit vseh strani, Playwright test celotne poti in admin "Customer Journey",
    kjer marketing vidi, ali se ID-ji ujemajo.
 
-🔗 Demo: https://pawvio.pixel-aura.si/de/rassen/labrador/?utm_source=meta&utm_campaign=gelenk-labrador&fbclid=TEST123
-(testno plačilo s kartico `4242 4242 4242 4242`)
+## Preizkusi sam (3 minute)
+
+1. Odpri "klik z oglasa": https://pawvio.pixel-aura.si/de/rassen/labrador/?utm_source=meta&utm_campaign=gelenk-labrador&fbclid=PETSTILE1
+   (ali katerokoli od 50 strani, npr. [/it/razze/cane-corso/](https://pawvio.pixel-aura.si/it/razze/cane-corso/)).
+2. Sprejmi piškotke → v DevTools → Application → Cookies vidiš `_fbc = fb.1.<čas>.PETSTILE1`.
+3. Vpiši e-mail v "Gratis Gelenk-Check" → Lead (Pixel + CAPI, isti `event_id`) + Klaviyo profil.
+4. "Jetzt bestellen" → Stripe Checkout v **testnem načinu**: kartica `4242 4242 4242 4242`, `12/34`, `123`.
+5. Zahvalna stran pokaže številko naročila (`PV-…`), ki je hkrati `event_id` za Meta Purchase.
+6. `/admin` (geslo dobiš v prijavi) → **Customer Journey**: tvoj klik → lead → checkout → nakup z vsemi ID-ji
+   in preverbo, ali se `fbc` in `event_id` ujemata. **CAPI / Klaviyo queue**: status vsakega klica.
+
+Vse je testno: Stripe sandbox, Meta test event code, nobeno naročilo se ne izvede.
 
 ![Stran pasme](docs/labrador-de.png)
 
