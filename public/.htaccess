@@ -1,0 +1,28 @@
+# Pawvio – Apache rules for NEOSERV shared hosting
+Options -Indexes
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Block internals
+RewriteRule ^(config\.php|router\.php|db/|api/lib/|markets/|breeds/|\.git) - [F,L]
+# /api/lead -> api/lead.php
+RewriteRule ^api/([a-z\-]+)/?$ api/$1.php [L,QSA]
+# Admin
+RewriteRule ^admin/?$ admin/index.php [L,QSA]
+</IfModule>
+
+<FilesMatch "\.(sql|sqlite|json|md)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(manifest)\.json$">
+  Require all granted
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(css|js|svg)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+</IfModule>
