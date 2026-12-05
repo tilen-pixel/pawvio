@@ -1,0 +1,43 @@
+{
+  "code": "it",
+  "locale": "it-IT",
+  "hreflang": "it-IT",
+  "country": "IT",
+  "breedsPath": "razze",
+  "thankYouPath": "grazie",
+  "price": {
+    "amount": 1990,
+    "currency": "EUR"
+  },
+  "ui": {
+    "siteTagline": "Snack per le articolazioni del cane",
+    "productName": "Pawvio Snack Articolazioni",
+    "productSub": "60 snack morbidi · cozza verde, glucosamina, collagene · confezione da 1 mese",
+    "ctaBuy": "Ordina ora",
+    "ctaLead": "Richiedi il check-up gratuito",
+    "leadTitle": "Check-up articolazioni gratuito per {yours}",
+    "leadText": "Ricevi via e-mail una breve checklist per {yours} e un consiglio personalizzato sulla dose.",
+    "leadEmail": "Il tuo indirizzo e-mail",
+    "leadConsent": "Voglio ricevere e-mail da Pawvio. Posso disiscrivermi in qualsiasi momento.",
+    "leadThanks": "Grazie! Il tuo check-up è in arrivo.",
+    "painsTitle": "Problemi articolari tipici: {name}",
+    "dosageTitle": "Dose: {name}",
+    "dosageText": "Da {min} a {max} kg: {snacks} snack al giorno.",
+    "faqTitle": "Domande frequenti",
+    "breedsIndexTitle": "Snack articolazioni per razza",
+    "breedsIndexText": "Ogni razza ha articolazioni diverse. Scegli il tuo cane.",
+    "priceNote": "IVA inclusa, spedizione gratuita",
+    "disclaimer": "Mangime complementare per cani. Non sostituisce una visita veterinaria. Progetto demo: nessun ordine reale viene evaso.",
+    "thankYouTitle": "Grazie per il tuo ordine!",
+    "thankYouText": "Numero d'ordine: {order}. Ti abbiamo inviato una conferma via e-mail.",
+    "checking": "Verifica del pagamento …",
+    "activity": {
+      "low": "bassa",
+      "medium": "media",
+      "high": "alta"
+    },
+    "weight": "Peso",
+    "activityLabel": "Attività",
+    "langName": "Italiano"
+  }
+}

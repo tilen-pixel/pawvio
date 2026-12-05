@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+.astro/
+config.php
+*.sqlite
+test-results/
+playwright-report/
+.env

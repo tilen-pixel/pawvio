@@ -1,0 +1,43 @@
+{
+  "code": "de",
+  "locale": "de-DE",
+  "hreflang": "de-DE",
+  "country": "DE",
+  "breedsPath": "rassen",
+  "thankYouPath": "danke",
+  "price": {
+    "amount": 1990,
+    "currency": "EUR"
+  },
+  "ui": {
+    "siteTagline": "Gelenk-Snacks für Hunde",
+    "productName": "Pawvio Gelenk-Snacks",
+    "productSub": "60 Soft-Snacks · Grünlippmuschel, Glucosamin, Kollagen · 1 Monatspackung",
+    "ctaBuy": "Jetzt bestellen",
+    "ctaLead": "Gratis Gelenk-Check anfordern",
+    "leadTitle": "Gratis Gelenk-Check für {yours}",
+    "leadText": "Du bekommst eine kurze Checkliste für {yours} und eine persönliche Fütterungsempfehlung per E-Mail.",
+    "leadEmail": "Deine E-Mail-Adresse",
+    "leadConsent": "Ich möchte E-Mails von Pawvio erhalten. Abmeldung jederzeit möglich.",
+    "leadThanks": "Danke! Dein Gelenk-Check ist unterwegs.",
+    "painsTitle": "Typische Gelenk-Themen: {name}",
+    "dosageTitle": "Dosierung: {name}",
+    "dosageText": "Bei {min}–{max} kg: {snacks} Snacks pro Tag.",
+    "faqTitle": "Häufige Fragen",
+    "breedsIndexTitle": "Gelenk-Snacks nach Rasse",
+    "breedsIndexText": "Jede Rasse hat andere Gelenke. Wähle deinen Hund.",
+    "priceNote": "inkl. MwSt., kostenloser Versand",
+    "disclaimer": "Ergänzungsfuttermittel für Hunde. Ersetzt keine tierärztliche Untersuchung. Demo-Projekt: Es werden keine echten Bestellungen ausgeführt.",
+    "thankYouTitle": "Danke für deine Bestellung!",
+    "thankYouText": "Bestellnummer: {order}. Wir haben dir eine Bestätigung per E-Mail geschickt.",
+    "checking": "Zahlung wird geprüft …",
+    "activity": {
+      "low": "niedrig",
+      "medium": "mittel",
+      "high": "hoch"
+    },
+    "weight": "Gewicht",
+    "activityLabel": "Aktivität",
+    "langName": "Deutsch"
+  }
+}

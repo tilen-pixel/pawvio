@@ -1,0 +1,19 @@
+{
+  "name": "pawvio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/bundle.mjs",
+    "preview": "php -S 127.0.0.1:8080 -t build build/router.php",
+    "audit": "node scripts/audit.mjs build",
+    "test:e2e": "playwright test",
+    "validate": "node scripts/validate-breeds.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
