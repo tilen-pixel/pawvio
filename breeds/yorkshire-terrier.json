@@ -1,0 +1,26 @@
+{
+  "slug": "yorkshire-terrier",
+  "size": "toy",
+  "weightKg": [
+    2,
+    3.5
+  ],
+  "activity": "medium",
+  "risks": [
+    "patella",
+    "arthritis_age",
+    "high_impact"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Yorkshire Terrier",
+      "yours": "deinen Yorkie",
+      "intro": "Viel Persönlichkeit auf wenig Gewicht. Beim Yorkie sind vor allem die Kniescheiben ein Thema, das man kennen sollte."
+    },
+    "it": {
+      "name": "Yorkshire Terrier",
+      "yours": "il tuo Yorkshire",
+      "intro": "Tanta personalità in pochi chili. Nello Yorkshire il tema da conoscere sono soprattutto le rotule."
+    }
+  }
+}

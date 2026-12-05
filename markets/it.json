@@ -38,6 +38,45 @@
     },
     "weight": "Peso",
     "activityLabel": "Attività",
-    "langName": "Italiano"
-  }
+    "langName": "Italiano",
+    "metaTitle": "Snack articolazioni per {name} | Pawvio",
+    "metaDescription": "Articolazioni sane per {yours}: problemi tipici della razza, dose in base al peso e Pawvio Snack Articolazioni a {price}.",
+    "heroTitle": "Articolazioni forti per {yours}",
+    "indexMetaTitle": "Snack per le articolazioni del cane per razza | Pawvio",
+    "thankYouMetaTitle": "Grazie per il tuo ordine | Pawvio",
+    "consentText": "Usiamo cookie e il Meta Pixel per misurare la pubblicità. Sei d'accordo?",
+    "consentAccept": "Accetto",
+    "consentDecline": "Solo necessari",
+    "errorGeneric": "Qualcosa è andato storto. Riprova.",
+    "trust": [
+      "Sviluppato con veterinari",
+      "Dose semplice",
+      "Prodotto nell'UE",
+      "30 giorni soddisfatti o rimborsati"
+    ],
+    "trustTitle": "Snack di cui <em>fidarti</em>",
+    "howTitle": "Semplice <em>così</em>",
+    "howText": "Uno snack al mattino, uno alla sera, in base al peso. Niente polveri, niente dosatori, niente storie.",
+    "leadEyebrow": "Gratis",
+    "buyEyebrow": "Pawvio Snack Articolazioni",
+    "newsletterTitle": "Resta <em>aggiornato</em>"
+  },
+  "faq": [
+    {
+      "q": "Da che età può prendere Pawvio {yours}?",
+      "a": "Dal 6° mese di vita. Per le razze grandi e giganti consigliamo di parlare della crescita con il veterinario."
+    },
+    {
+      "q": "Quanti snack servono al giorno per {yours}?",
+      "a": "Da {min} a {max} kg: {snacks} snack al giorno. Nelle prime due settimane anche il doppio."
+    },
+    {
+      "q": "Quando vedrò una differenza?",
+      "a": "Gli ingredienti supportano il metabolismo della cartilagine. La maggior parte dei proprietari nota un'andatura più sciolta dopo 4–6 settimane."
+    },
+    {
+      "q": "Cosa contiene?",
+      "a": "Cozza verde, glucosamina, condroitina, peptidi di collagene e rosa canina. Senza zucchero, senza cereali."
+    }
+  ]
 }

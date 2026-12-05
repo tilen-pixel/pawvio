@@ -1,0 +1,26 @@
+{
+  "slug": "husky",
+  "size": "medium",
+  "weightKg": [
+    16,
+    27
+  ],
+  "activity": "high",
+  "risks": [
+    "high_impact",
+    "hip_dysplasia",
+    "arthritis_age"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Siberian Husky",
+      "yours": "deinen Husky",
+      "intro": "Gebaut, um Kilometer zu machen. Lange Läufe und Zugarbeit halten den Husky glücklich, aber sie summieren sich in den Gelenken."
+    },
+    "it": {
+      "name": "Siberian Husky",
+      "yours": "il tuo Husky",
+      "intro": "Costruito per macinare chilometri. Corse lunghe e traino rendono felice l'Husky, ma si sommano nelle articolazioni."
+    }
+  }
+}

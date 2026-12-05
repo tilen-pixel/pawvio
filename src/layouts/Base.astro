@@ -1,0 +1,58 @@
+---
+import { markets, fill } from '../lib/data.js';
+const { market, title, description, alternates = [], page = {}, noindex = false } = Astro.props;
+// alternates: [{ market, url }] – one per market, used for hreflang + language switch
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const xDefault = alternates.find(a => a.market.code === markets[0].code);
+const cfg = {
+  pixelId: import.meta.env.PUBLIC_PIXEL_ID || '1034074726404564',
+  api: '/api',
+  market: market.code,
+  country: market.country,
+  currency: market.price.currency,
+  value: market.price.amount / 100,
+  ...page,
+};
+const ui = market.ui;
+---
+<!doctype html>
+<html lang={market.code}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  {alternates.map(a => <link rel="alternate" hreflang={a.market.hreflang} href={new URL(a.url, Astro.site).href} />)}
+  {xDefault && <link rel="alternate" hreflang="x-default" href={new URL(xDefault.url, Astro.site).href} />}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/pawvio.css" />
+  <script is:inline define:vars={{ cfg }}>window.PAWVIO = cfg;</script>
+  <script is:inline src="/assets/pawvio.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="logo" href={`/${market.code}/`}>paw<span>vio</span></a>
+      <span class="tag">{ui.siteTagline}</span>
+      <nav class="langs">
+        {alternates.map(a => (
+          <a href={a.url} hreflang={a.market.hreflang} aria-current={a.market.code === market.code ? 'true' : undefined}>{a.market.code.toUpperCase()}</a>
+        ))}
+      </nav>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer class="foot">
+    <div class="wrap"><p>{ui.disclaimer}</p><p>© Pawvio · demo by Pixel Aura</p></div>
+  </footer>
+  <div class="consent" id="consent" hidden>
+    <p>{ui.consentText}</p>
+    <div>
+      <button type="button" class="btn ghost" data-consent="0">{ui.consentDecline}</button>
+      <button type="button" class="btn" data-consent="1">{ui.consentAccept}</button>
+    </div>
+  </div>
+</body>
+</html>

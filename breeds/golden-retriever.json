@@ -1,0 +1,26 @@
+{
+  "slug": "golden-retriever",
+  "size": "large",
+  "weightKg": [
+    27,
+    36
+  ],
+  "activity": "high",
+  "risks": [
+    "hip_dysplasia",
+    "elbow_dysplasia",
+    "arthritis_age"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Golden Retriever",
+      "yours": "deinen Golden Retriever",
+      "intro": "Der Golden ist ein Familienhund mit viel Ausdauer. Sein schweres Fell versteckt oft, wie früh die Gelenke zu arbeiten beginnen."
+    },
+    "it": {
+      "name": "Golden Retriever",
+      "yours": "il tuo Golden Retriever",
+      "intro": "Il Golden è un cane da famiglia instancabile. Il pelo folto nasconde spesso quanto presto le articolazioni iniziano a soffrire."
+    }
+  }
+}

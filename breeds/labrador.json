@@ -1,0 +1,26 @@
+{
+  "slug": "labrador",
+  "size": "large",
+  "weightKg": [
+    25,
+    36
+  ],
+  "activity": "high",
+  "risks": [
+    "hip_dysplasia",
+    "elbow_dysplasia",
+    "weight_load"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Labrador",
+      "yours": "deinen Labrador",
+      "intro": "Labradore lieben Wasser, Apportieren und vor allem Futter. Genau diese Mischung macht ihre Hüften und Ellbogen zur Schwachstelle."
+    },
+    "it": {
+      "name": "Labrador",
+      "yours": "il tuo Labrador",
+      "intro": "Il Labrador ama l'acqua, il riporto e soprattutto il cibo. Proprio questo mix rende anche e gomiti il suo punto debole."
+    }
+  }
+}

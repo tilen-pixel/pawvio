@@ -1,0 +1,26 @@
+{
+  "slug": "dobermann",
+  "size": "large",
+  "weightKg": [
+    32,
+    45
+  ],
+  "activity": "high",
+  "risks": [
+    "hip_dysplasia",
+    "high_impact",
+    "arthritis_age"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Dobermann",
+      "yours": "deinen Dobermann",
+      "intro": "Schnell, elegant und immer wach. Der Dobermann braucht viel Bewegung – und Gelenke, die das ein Leben lang mitmachen."
+    },
+    "it": {
+      "name": "Dobermann",
+      "yours": "il tuo Dobermann",
+      "intro": "Veloce, elegante e sempre attento. Il Dobermann ha bisogno di tanto movimento e di articolazioni che reggano per tutta la vita."
+    }
+  }
+}

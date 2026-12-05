@@ -1,0 +1,26 @@
+{
+  "slug": "mops",
+  "size": "small",
+  "weightKg": [
+    6,
+    9
+  ],
+  "activity": "low",
+  "risks": [
+    "weight_load",
+    "patella",
+    "ivdd"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Mops",
+      "yours": "deinen Mops",
+      "intro": "Der Mops liebt Sofa und Snacks. Jedes Gramm zu viel landet auf kleinen Gelenken, die ohnehin wenig Spielraum haben."
+    },
+    "it": {
+      "name": "Carlino",
+      "yours": "il tuo Carlino",
+      "intro": "Il Carlino ama divano e snack. Ogni grammo in più finisce su piccole articolazioni che hanno già poco margine."
+    }
+  }
+}

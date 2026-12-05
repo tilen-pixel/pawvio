@@ -1,0 +1,26 @@
+{
+  "slug": "boxer",
+  "size": "medium",
+  "weightKg": [
+    25,
+    32
+  ],
+  "activity": "high",
+  "risks": [
+    "hip_dysplasia",
+    "cruciate",
+    "arthritis_age"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Boxer",
+      "yours": "deinen Boxer",
+      "intro": "Der ewige Clown springt, dreht sich und bremst abrupt. Das macht Spaß – und fordert Hüfte und Knie bis ins hohe Alter."
+    },
+    "it": {
+      "name": "Boxer",
+      "yours": "il tuo Boxer",
+      "intro": "L'eterno clown salta, gira e frena di colpo. È divertente, ma mette alla prova anca e ginocchia fino all'età avanzata."
+    }
+  }
+}

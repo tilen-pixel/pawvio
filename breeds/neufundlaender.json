@@ -1,0 +1,26 @@
+{
+  "slug": "neufundlaender",
+  "size": "giant",
+  "weightKg": [
+    50,
+    70
+  ],
+  "activity": "medium",
+  "risks": [
+    "hip_dysplasia",
+    "cruciate",
+    "growth"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Neufundländer",
+      "yours": "deinen Neufundländer",
+      "intro": "Der geborene Rettungsschwimmer. An Land trägt der Neufundländer sein Gewicht vor allem über Hüften und Knie."
+    },
+    "it": {
+      "name": "Terranova",
+      "yours": "il tuo Terranova",
+      "intro": "Nato per il salvataggio in acqua. A terra il Terranova scarica il suo peso soprattutto su anche e ginocchia."
+    }
+  }
+}

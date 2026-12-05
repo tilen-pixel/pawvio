@@ -38,6 +38,45 @@
     },
     "weight": "Gewicht",
     "activityLabel": "Aktivität",
-    "langName": "Deutsch"
-  }
+    "langName": "Deutsch",
+    "metaTitle": "Gelenk-Snacks für {name} | Pawvio",
+    "metaDescription": "Gelenkschutz für {yours}: typische Gelenk-Themen, Dosierung nach Gewicht und Pawvio Gelenk-Snacks für {price}.",
+    "heroTitle": "Gelenkschutz für {yours}",
+    "indexMetaTitle": "Gelenk-Snacks für Hunde nach Rasse | Pawvio",
+    "thankYouMetaTitle": "Danke für deine Bestellung | Pawvio",
+    "consentText": "Wir nutzen Cookies und das Meta-Pixel, um Werbung zu messen. Einverstanden?",
+    "consentAccept": "Akzeptieren",
+    "consentDecline": "Nur notwendige",
+    "errorGeneric": "Etwas ist schiefgelaufen. Bitte versuche es nochmal.",
+    "trust": [
+      "Mit Tierärzten entwickelt",
+      "Einfache Dosierung",
+      "Hergestellt in der EU",
+      "30 Tage Geld-zurück"
+    ],
+    "trustTitle": "Snacks, denen du <em>vertrauen</em> kannst",
+    "howTitle": "So einfach <em>geht's</em>",
+    "howText": "Ein Snack am Morgen, einer am Abend – je nach Gewicht. Kein Pulver, kein Abmessen, kein Theater.",
+    "leadEyebrow": "Gratis",
+    "buyEyebrow": "Pawvio Gelenk-Snacks",
+    "newsletterTitle": "Bleib <em>am Ball</em>"
+  },
+  "faq": [
+    {
+      "q": "Ab welchem Alter kann {yours} Pawvio bekommen?",
+      "a": "Ab dem 6. Lebensmonat. Bei großen und sehr großen Rassen empfehlen wir, das Wachstum mit dem Tierarzt zu besprechen."
+    },
+    {
+      "q": "Wie viele Snacks braucht {yours} pro Tag?",
+      "a": "Bei {min}–{max} kg sind es {snacks} Snacks täglich. Die ersten zwei Wochen gerne doppelt so viel."
+    },
+    {
+      "q": "Wann merke ich einen Unterschied?",
+      "a": "Die Inhaltsstoffe unterstützen den Knorpelstoffwechsel. Die meisten Halter berichten nach 4–6 Wochen von einem lockereren Gang."
+    },
+    {
+      "q": "Was ist drin?",
+      "a": "Grünlippmuschel, Glucosamin, Chondroitin, Kollagen-Peptide und Hagebutte. Ohne Zucker, ohne Getreide."
+    }
+  ]
 }

@@ -1,0 +1,26 @@
+{
+  "slug": "cavalier-king-charles",
+  "size": "small",
+  "weightKg": [
+    5,
+    8
+  ],
+  "activity": "medium",
+  "risks": [
+    "patella",
+    "weight_load",
+    "arthritis_age"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Cavalier King Charles Spaniel",
+      "yours": "deinen Cavalier",
+      "intro": "Sanft, verschmust und gern auf dem Schoß. Beim Cavalier lohnt es sich, die Knie früh im Blick zu behalten."
+    },
+    "it": {
+      "name": "Cavalier King Charles Spaniel",
+      "yours": "il tuo Cavalier",
+      "intro": "Dolce, coccolone e sempre in braccio. Nel Cavalier conviene tenere d'occhio le ginocchia fin da presto."
+    }
+  }
+}

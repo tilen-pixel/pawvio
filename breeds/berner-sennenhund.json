@@ -1,0 +1,26 @@
+{
+  "slug": "berner-sennenhund",
+  "size": "giant",
+  "weightKg": [
+    38,
+    50
+  ],
+  "activity": "medium",
+  "risks": [
+    "elbow_dysplasia",
+    "hip_dysplasia",
+    "growth"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Berner Sennenhund",
+      "yours": "deinen Berner",
+      "intro": "Der sanfte Riese aus der Schweiz wächst schnell und wird schwer. Seine Ellbogen brauchen von Anfang an Aufmerksamkeit."
+    },
+    "it": {
+      "name": "Bovaro del Bernese",
+      "yours": "il tuo Bovaro",
+      "intro": "Il gigante buono svizzero cresce in fretta e diventa pesante. I suoi gomiti hanno bisogno di attenzione fin da cucciolo."
+    }
+  }
+}

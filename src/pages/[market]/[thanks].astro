@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { markets, thankYouUrl } from '../../lib/data.js';
+export function getStaticPaths() { return markets.map(market => ({ params: { market: market.code, thanks: market.thankYouPath }, props: { market } })); }
+const { market } = Astro.props;
+const ui = market.ui;
+const alternates = markets.map(m => ({ market: m, url: thankYouUrl(m) }));
+---
+<Base market={market} title={ui.thankYouMetaTitle} description={ui.thankYouTitle} alternates={alternates} page={{ pageType: 'thankyou' }} noindex>
+  <section class="hero"><div class="wrap thanks" data-role="thankyou" data-template={ui.thankYouText}>
+    <h1>{ui.thankYouTitle}</h1>
+    <p class="lead" data-role="thankyou-status">{ui.checking}</p>
+  </div></section>
+</Base>

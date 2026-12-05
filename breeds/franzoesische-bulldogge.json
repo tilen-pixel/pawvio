@@ -1,0 +1,26 @@
+{
+  "slug": "franzoesische-bulldogge",
+  "size": "small",
+  "weightKg": [
+    8,
+    14
+  ],
+  "activity": "medium",
+  "risks": [
+    "ivdd",
+    "patella",
+    "weight_load"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Französische Bulldogge",
+      "yours": "deine Frenchie",
+      "intro": "Kompakt, muskulös, kurzbeinig. Bei der Frenchie verdienen Wirbelsäule und Knie mehr Aufmerksamkeit, als ihr fröhliches Wesen vermuten lässt."
+    },
+    "it": {
+      "name": "Bulldog Francese",
+      "yours": "il tuo Bulldog Francese",
+      "intro": "Compatto, muscoloso, zampe corte. Nel Bulldog Francese schiena e ginocchia meritano più attenzione di quanto il suo carattere allegro lasci pensare."
+    }
+  }
+}

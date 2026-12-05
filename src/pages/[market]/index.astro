@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { markets, breeds, breedUrl, indexUrl } from '../../lib/data.js';
+export function getStaticPaths() { return markets.map(market => ({ params: { market: market.code }, props: { market } })); }
+const { market } = Astro.props;
+const ui = market.ui;
+const alternates = markets.map(m => ({ market: m, url: indexUrl(m) }));
+const list = [...breeds].sort((a, b) => a.i18n[market.code].name.localeCompare(b.i18n[market.code].name, market.locale));
+---
+<Base market={market} title={ui.indexMetaTitle} description={ui.breedsIndexText} alternates={alternates} page={{ pageType: 'index' }}>
+  <section class="hero"><div class="wrap"><h1>{ui.breedsIndexTitle}</h1><p class="lead">{ui.breedsIndexText}</p></div></section>
+  <section class="wrap block">
+    <ul class="breed-grid">
+      {list.map(b => <li><a href={breedUrl(market, b.slug)}>{b.i18n[market.code].name}</a></li>)}
+    </ul>
+  </section>
+</Base>

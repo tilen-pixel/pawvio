@@ -1,0 +1,26 @@
+{
+  "slug": "bernhardiner",
+  "size": "giant",
+  "weightKg": [
+    60,
+    90
+  ],
+  "activity": "low",
+  "risks": [
+    "hip_dysplasia",
+    "growth",
+    "weight_load"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Bernhardiner",
+      "yours": "deinen Bernhardiner",
+      "intro": "Gemütlich, aber schwer. Beim Bernhardiner tragen Hüften und Ellbogen ein Gewicht, das manche Menschen nicht erreichen."
+    },
+    "it": {
+      "name": "San Bernardo",
+      "yours": "il tuo San Bernardo",
+      "intro": "Tranquillo ma pesante. Nel San Bernardo anche e gomiti portano un peso che alcune persone non raggiungono."
+    }
+  }
+}

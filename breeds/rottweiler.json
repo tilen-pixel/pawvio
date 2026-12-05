@@ -1,0 +1,26 @@
+{
+  "slug": "rottweiler",
+  "size": "large",
+  "weightKg": [
+    38,
+    55
+  ],
+  "activity": "medium",
+  "risks": [
+    "cruciate",
+    "hip_dysplasia",
+    "elbow_dysplasia"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Rottweiler",
+      "yours": "deinen Rottweiler",
+      "intro": "Viel Muskelmasse auf kompaktem Körper: Der Rottweiler ist kräftig, aber seine Knie tragen bei jedem Sprint enorm viel Gewicht."
+    },
+    "it": {
+      "name": "Rottweiler",
+      "yours": "il tuo Rottweiler",
+      "intro": "Tanta massa muscolare su un corpo compatto: il Rottweiler è potente, ma le sue ginocchia portano un peso enorme a ogni scatto."
+    }
+  }
+}

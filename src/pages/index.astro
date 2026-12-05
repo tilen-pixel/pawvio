@@ -1,0 +1,8 @@
+---
+import { markets, indexUrl } from '../lib/data.js';
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><title>Pawvio</title>
+<meta http-equiv="refresh" content={`0; url=${indexUrl(markets[0])}`} />
+<meta name="robots" content="noindex" /></head>
+<body>{markets.map(m => <p><a href={indexUrl(m)} hreflang={m.hreflang}>{m.ui.langName}</a></p>)}</body></html>

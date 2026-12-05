@@ -1,0 +1,26 @@
+{
+  "slug": "deutscher-schaeferhund",
+  "size": "large",
+  "weightKg": [
+    22,
+    40
+  ],
+  "activity": "high",
+  "risks": [
+    "hip_dysplasia",
+    "elbow_dysplasia",
+    "arthritis_age"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Deutscher Schäferhund",
+      "yours": "deinen Schäferhund",
+      "intro": "Arbeitshund durch und durch. Die abfallende Rückenlinie und viel Bewegung belasten beim Schäferhund vor allem die Hinterhand."
+    },
+    "it": {
+      "name": "Pastore Tedesco",
+      "yours": "il tuo Pastore Tedesco",
+      "intro": "Cane da lavoro per eccellenza. La linea dorsale inclinata e tanto movimento sollecitano soprattutto il treno posteriore."
+    }
+  }
+}

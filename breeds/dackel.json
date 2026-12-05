@@ -1,0 +1,26 @@
+{
+  "slug": "dackel",
+  "size": "small",
+  "weightKg": [
+    7,
+    12
+  ],
+  "activity": "medium",
+  "risks": [
+    "ivdd",
+    "weight_load",
+    "arthritis_age"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Dackel",
+      "yours": "deinen Dackel",
+      "intro": "Langer Rücken, kurze Beine, großes Ego. Kein Hund ist so typisch für Bandscheibenprobleme wie der Dackel."
+    },
+    "it": {
+      "name": "Bassotto",
+      "yours": "il tuo Bassotto",
+      "intro": "Schiena lunga, zampe corte, grande personalità. Nessun cane è tipico dei problemi ai dischi quanto il Bassotto."
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "beagle",
+  "size": "medium",
+  "weightKg": [
+    9,
+    14
+  ],
+  "activity": "high",
+  "risks": [
+    "weight_load",
+    "ivdd",
+    "hip_dysplasia"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Beagle",
+      "yours": "deinen Beagle",
+      "intro": "Nase am Boden, Magen immer leer: Der Beagle bewegt sich viel, frisst aber noch lieber. Für seine Gelenke zählt die Balance."
+    },
+    "it": {
+      "name": "Beagle",
+      "yours": "il tuo Beagle",
+      "intro": "Naso a terra, stomaco sempre vuoto: il Beagle si muove tanto, ma mangia ancora più volentieri. Per le sue articolazioni conta l'equilibrio."
+    }
+  }
+}
