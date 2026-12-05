@@ -32,8 +32,10 @@ return [
     ],
 
     'admin' => [
-        // password_hash('your-password', PASSWORD_DEFAULT)
+        // Either a hash: password_hash('your-password', PASSWORD_DEFAULT)
         'password_hash' => '',
+        // …or a plain password (min. 10 chars) if you cannot run PHP to hash it. This file is not web-readable.
+        'password' => '',
     ],
 
     // Shared secret for hitting api/cron.php over HTTP (?key=...) if the host has no CLI cron.

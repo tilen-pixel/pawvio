@@ -17,7 +17,9 @@ if (empty($_SESSION['ok'])) {
     $err = '';
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $hash = (string) config('admin.password_hash');
-        if ($hash !== '' && password_verify((string) ($_POST['password'] ?? ''), $hash)) {
+        $plain = (string) config('admin.password');
+        $given = (string) ($_POST['password'] ?? '');
+        if (($hash !== '' && password_verify($given, $hash)) || ($hash === '' && strlen($plain) >= 10 && hash_equals($plain, $given))) {
             session_regenerate_id(true);
             $_SESSION['ok'] = true;
             $_SESSION['csrf'] = bin2hex(random_bytes(16));
