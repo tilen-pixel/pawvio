@@ -1,14 +1,21 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { markets, thankYouUrl } from '../../lib/data.js';
+import Product from '../../components/Product.astro';
+import { markets, thankYouUrl, indexUrl } from '../../lib/data.js';
 export function getStaticPaths() { return markets.map(market => ({ params: { market: market.code, thanks: market.thankYouPath }, props: { market } })); }
 const { market } = Astro.props;
 const ui = market.ui;
 const alternates = markets.map(m => ({ market: m, url: thankYouUrl(m) }));
 ---
 <Base market={market} title={ui.thankYouMetaTitle} description={ui.thankYouTitle} alternates={alternates} page={{ pageType: 'thankyou' }} noindex>
-  <section class="hero"><div class="wrap thanks" data-role="thankyou" data-template={ui.thankYouText}>
-    <h1>{ui.thankYouTitle}</h1>
-    <p class="lead" data-role="thankyou-status">{ui.checking}</p>
+  <section class="hero"><div class="wrap thanks-in">
+    <div class="thanks" data-role="thankyou" data-template={ui.thankYouText}>
+      <h1>{ui.thankYouTitle}</h1>
+      <p class="lead" data-role="thankyou-status">{ui.checking}</p>
+      <h2 class="next-title">{ui.thankYouNext}</h2>
+      <ol class="steps">{ui.thankYouSteps.map(s => <li>{s}</li>)}</ol>
+      <a class="btn line" href={indexUrl(market)}>{ui.backToBreeds}</a>
+    </div>
+    <Product market={market} className="pack-thanks" />
   </div></section>
 </Base>

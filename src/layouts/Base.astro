@@ -29,6 +29,10 @@ const v = (process.env.GITHUB_SHA || String(Date.now())).slice(0, 10);
   {alternates.map(a => <link rel="alternate" hreflang={a.market.hreflang} href={new URL(a.url, Astro.site).href} />)}
   {xDefault && <link rel="alternate" hreflang="x-default" href={new URL(xDefault.url, Astro.site).href} />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <meta name="theme-color" content="#F6EEE2" />
   <link rel="stylesheet" href={`/assets/pawvio.css?v=${v}`} />
   <script is:inline define:vars={{ cfg }}>window.PAWVIO = cfg;</script>
   <script is:inline src={`/assets/pawvio.js?v=${v}`} defer></script>
@@ -47,7 +51,11 @@ const v = (process.env.GITHUB_SHA || String(Date.now())).slice(0, 10);
   </header>
   <main><slot /></main>
   <footer class="foot">
-    <div class="wrap"><p>{ui.disclaimer}</p><p>© Pawvio · demo by Pixel Aura</p></div>
+    <div class="wrap foot-in">
+      <a class="logo" href={`/${market.code}/`}>paw<span>vio</span></a>
+      <p>{ui.disclaimer}</p>
+      <p class="foot-meta">{ui.footMeta} {ui.photoCredit}.</p>
+    </div>
   </footer>
   <div class="consent" id="consent" hidden>
     <p>{ui.consentText}</p>

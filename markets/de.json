@@ -60,7 +60,103 @@
     "leadEyebrow": "Gratis",
     "buyEyebrow": "Pawvio Gelenk-Snacks",
     "newsletterTitle": "Bleib <em>am Ball</em>",
-    "indexMetaDescription": "Gelenk-Snacks für 25 Hunderassen: typische Gelenk-Themen, Dosierung nach Gewicht und Gratis Gelenk-Check für deinen Hund."
+    "indexMetaDescription": "Gelenk-Snacks für 25 Hunderassen: typische Gelenk-Themen, Dosierung nach Gewicht und Gratis Gelenk-Check für deinen Hund.",
+    "heroKicker": "Rasseprofil: {name}",
+    "ratingLabel": "4,8 von 5 · Demo-Bewertungen",
+    "heroPoints": [
+      "60 Soft-Snacks pro Packung",
+      "Dosierung nach Gewicht",
+      "Versandkostenfrei"
+    ],
+    "photoCredit": "Foto: Unsplash",
+    "ingredientsTitle": "Was <em>drin</em> ist",
+    "ingredientsText": "Fünf Zutaten, die den Knorpelstoffwechsel unterstützen. Ohne Zucker, ohne Getreide, mit Huhn als Geschmacksträger.",
+    "ingredients": [
+      {
+        "name": "Grünlippmuschel",
+        "text": "Aus Neuseeland, mit natürlichen Omega-3-Fettsäuren."
+      },
+      {
+        "name": "Glucosamin",
+        "text": "Baustein für Knorpel und Gelenkflüssigkeit."
+      },
+      {
+        "name": "Chondroitin",
+        "text": "Unterstützt die Elastizität des Knorpels."
+      },
+      {
+        "name": "Kollagen-Peptide",
+        "text": "Für Sehnen, Bänder und Knorpel."
+      },
+      {
+        "name": "Hagebutte",
+        "text": "Natürliches Vitamin C und Antioxidantien."
+      }
+    ],
+    "buyPoints": [
+      "Reicht für einen Monat (bei 2 Snacks/Tag)",
+      "Kostenloser Versand in 2–3 Tagen",
+      "30 Tage Geld-zurück"
+    ],
+    "reviewsTitle": "Was <em>Halter:innen</em> sagen",
+    "reviewsNote": "Beispielbewertungen: Pawvio ist ein Demo-Shop, diese Stimmen sind erfunden.",
+    "reviewOwner": "Hund: {dog}",
+    "reviews": [
+      {
+        "name": "Sabine K.",
+        "city": "Hamburg",
+        "dog": "Labrador",
+        "text": "Bruno nimmt die Snacks wie Leckerlis, kein Verstecken im Futter mehr. Nach ein paar Wochen springt er wieder lieber ins Auto."
+      },
+      {
+        "name": "Markus T.",
+        "city": "München",
+        "dog": "Schäferhund",
+        "text": "Endlich ohne Pulver. Zwei Snacks am Morgen, fertig. Die Dosierung nach Gewicht steht direkt auf der Seite, das hat mir gefallen."
+      },
+      {
+        "name": "Jana P.",
+        "city": "Leipzig",
+        "dog": "Dackel",
+        "text": "Unsere Lotte ist 9 und eher wählerisch. Die Snacks frisst sie trotzdem. Treppen sind wieder ein bisschen weniger Thema."
+      },
+      {
+        "name": "Thomas R.",
+        "city": "Köln",
+        "dog": "Golden Retriever",
+        "text": "Bestellt, zwei Tage später da. Der Gelenk-Check per Mail war kurz und wirklich hilfreich."
+      },
+      {
+        "name": "Elif D.",
+        "city": "Berlin",
+        "dog": "Französische Bulldogge",
+        "text": "Kleine Snacks, gut zu teilen, riechen nicht stark. Meine Frenchie wartet morgens schon an der Dose."
+      },
+      {
+        "name": "Andreas W.",
+        "city": "Graz",
+        "dog": "Berner Sennenhund",
+        "text": "Bei großen Hunden fängt man besser früh an, hat unsere Tierärztin gesagt. Pawvio ist einfach in den Alltag einzubauen."
+      }
+    ],
+    "indexKicker": "25 Rassen, ein Snack, die richtige Dosis",
+    "indexCta": "Zur Rasse",
+    "sizes": {
+      "toy": "sehr klein",
+      "small": "klein",
+      "medium": "mittel",
+      "large": "groß",
+      "giant": "sehr groß"
+    },
+    "thankYouNext": "Was jetzt passiert",
+    "thankYouSteps": [
+      "Bestätigung per E-Mail",
+      "Versand in 1–2 Werktagen",
+      "Gelenk-Check-Tipps nach 2 Wochen"
+    ],
+    "backToBreeds": "Zurück zu den Rassen",
+    "perDay": "Snacks/Tag",
+    "footMeta": "© Pawvio, ein Demo-Projekt von Pixel Aura."
   },
   "faq": [
     {

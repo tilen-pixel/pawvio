@@ -60,7 +60,103 @@
     "leadEyebrow": "Gratis",
     "buyEyebrow": "Pawvio Snack Articolazioni",
     "newsletterTitle": "Resta <em>aggiornato</em>",
-    "indexMetaDescription": "Snack per le articolazioni per 25 razze: problemi tipici, dose in base al peso e check-up gratuito per il tuo cane."
+    "indexMetaDescription": "Snack per le articolazioni per 25 razze: problemi tipici, dose in base al peso e check-up gratuito per il tuo cane.",
+    "heroKicker": "Profilo di razza: {name}",
+    "ratingLabel": "4,8 su 5 · recensioni demo",
+    "heroPoints": [
+      "60 snack morbidi a confezione",
+      "Dose in base al peso",
+      "Spedizione gratuita"
+    ],
+    "photoCredit": "Foto: Unsplash",
+    "ingredientsTitle": "Cosa <em>contiene</em>",
+    "ingredientsText": "Cinque ingredienti che supportano il metabolismo della cartilagine. Senza zucchero, senza cereali, con pollo per il gusto.",
+    "ingredients": [
+      {
+        "name": "Cozza verde",
+        "text": "Dalla Nuova Zelanda, con omega-3 naturali."
+      },
+      {
+        "name": "Glucosamina",
+        "text": "Componente di cartilagine e liquido sinoviale."
+      },
+      {
+        "name": "Condroitina",
+        "text": "Supporta l'elasticità della cartilagine."
+      },
+      {
+        "name": "Peptidi di collagene",
+        "text": "Per tendini, legamenti e cartilagine."
+      },
+      {
+        "name": "Rosa canina",
+        "text": "Vitamina C naturale e antiossidanti."
+      }
+    ],
+    "buyPoints": [
+      "Basta per un mese (con 2 snack al giorno)",
+      "Spedizione gratuita in 2–3 giorni",
+      "30 giorni soddisfatti o rimborsati"
+    ],
+    "reviewsTitle": "Cosa dicono i <em>proprietari</em>",
+    "reviewsNote": "Recensioni di esempio: Pawvio è un negozio demo, queste opinioni sono inventate.",
+    "reviewOwner": "Cane: {dog}",
+    "reviews": [
+      {
+        "name": "Giulia M.",
+        "city": "Milano",
+        "dog": "Labrador",
+        "text": "Olivia li mangia come premietti, niente più trucchi nella ciotola. Dopo qualche settimana sale in macchina più volentieri."
+      },
+      {
+        "name": "Luca B.",
+        "city": "Bologna",
+        "dog": "Pastore tedesco",
+        "text": "Finalmente niente polveri. Due snack al mattino e basta. La dose in base al peso è scritta chiara sulla pagina."
+      },
+      {
+        "name": "Chiara R.",
+        "city": "Torino",
+        "dog": "Bassotto",
+        "text": "Il nostro Toby ha 9 anni ed è difficile col cibo. Questi li prende senza problemi, e le scale pesano un po’ meno."
+      },
+      {
+        "name": "Marco F.",
+        "city": "Verona",
+        "dog": "Golden Retriever",
+        "text": "Ordinato, arrivato in due giorni. Il check-up via e-mail era breve e davvero utile."
+      },
+      {
+        "name": "Sara L.",
+        "city": "Roma",
+        "dog": "Bulldog francese",
+        "text": "Snack piccoli, facili da dividere, senza odore forte. La mia Frenchie mi aspetta già vicino al barattolo."
+      },
+      {
+        "name": "Paolo G.",
+        "city": "Bolzano",
+        "dog": "Bovaro del Bernese",
+        "text": "Con i cani grandi conviene iniziare presto, ci ha detto la veterinaria. Pawvio si inserisce facilmente nella routine."
+      }
+    ],
+    "indexKicker": "25 razze, uno snack, la dose giusta",
+    "indexCta": "Vai alla razza",
+    "sizes": {
+      "toy": "molto piccola",
+      "small": "piccola",
+      "medium": "media",
+      "large": "grande",
+      "giant": "molto grande"
+    },
+    "thankYouNext": "Cosa succede ora",
+    "thankYouSteps": [
+      "Conferma via e-mail",
+      "Spedizione in 1–2 giorni lavorativi",
+      "Consigli per le articolazioni dopo 2 settimane"
+    ],
+    "backToBreeds": "Torna alle razze",
+    "perDay": "snack/giorno",
+    "footMeta": "© Pawvio, un progetto demo di Pixel Aura."
   },
   "faq": [
     {

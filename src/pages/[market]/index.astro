@@ -1,17 +1,44 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { markets, breeds, breedUrl, indexUrl } from '../../lib/data.js';
+import Product from '../../components/Product.astro';
+import { markets, breeds, breedUrl, indexUrl, formatPrice, fmtKg } from '../../lib/data.js';
+import { photo } from '../../lib/photos.js';
 export function getStaticPaths() { return markets.map(market => ({ params: { market: market.code }, props: { market } })); }
 const { market } = Astro.props;
 const ui = market.ui;
 const alternates = markets.map(m => ({ market: m, url: indexUrl(m) }));
 const list = [...breeds].sort((a, b) => a.i18n[market.code].name.localeCompare(b.i18n[market.code].name, market.locale));
+const trio = ['golden-retriever', 'dackel', 'berner-sennenhund'].map(s => photo(s, 3 / 4, [360, 560, 800]));
 ---
 <Base market={market} title={ui.indexMetaTitle} description={ui.indexMetaDescription} alternates={alternates} page={{ pageType: 'index' }}>
-  <section class="hero"><div class="wrap"><h1>{ui.breedsIndexTitle}</h1><p class="lead">{ui.breedsIndexText}</p></div></section>
-  <section class="wrap block">
+  <section class="hero idx-hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="kicker">{ui.indexKicker}</p>
+        <h1>{ui.breedsIndexTitle}</h1>
+        <p class="lead">{ui.breedsIndexText}</p>
+        <div class="hero-cta"><a class="btn" href="#rassen">{ui.indexCta}</a></div>
+        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span>{ui.ratingLabel}</p>
+      </div>
+      <div class="trio" aria-hidden="true">
+        {trio.map((p, i) => p && <div class={`arch a${i}`}><img src={p.src} srcset={p.srcset} sizes="(max-width: 860px) 40vw, 18vw" alt="" width="560" height="747" fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? undefined : 'lazy'} /></div>)}
+        <Product market={market} price={formatPrice(market)} className="pack-float" />
+      </div>
+    </div>
+  </section>
+  <section class="wrap block" id="rassen">
     <ul class="breed-grid">
-      {list.map(b => <li><a href={breedUrl(market, b.slug)}>{b.i18n[market.code].name}</a></li>)}
+      {list.map(b => {
+        const p = photo(b.slug, 1, [240, 400]);
+        return (
+          <li><a href={breedUrl(market, b.slug)}>
+            {p && <img src={p.src} srcset={p.srcset} sizes="(max-width: 600px) 45vw, 200px" alt="" loading="lazy" width="400" height="400" />}
+            <span class="bn">{b.i18n[market.code].name}</span>
+            <span class="bm">{ui.sizes[b.size]}, {fmtKg(b.weightKg[0], market)}–{fmtKg(b.weightKg[1], market)} kg</span>
+          </a></li>
+        );
+      })}
     </ul>
+    <p class="credit-line">{ui.photoCredit}</p>
   </section>
 </Base>

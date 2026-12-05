@@ -1,6 +1,7 @@
 // Validates breeds/*.json against the schema the template expects and checks
 // that every breed is translated for every market in markets/*.json.
 import { readdirSync, readFileSync } from 'node:fs';
+import { photos } from '../src/lib/photos.js';
 
 const markets = readdirSync('markets').filter(f => f.endsWith('.json')).map(f => JSON.parse(readFileSync(`markets/${f}`, 'utf8')));
 const risks = JSON.parse(readFileSync('breeds/_risks.json', 'utf8'));
@@ -14,6 +15,7 @@ for (const f of files) {
   const e = m => errors.push(`${f}: ${m}`);
   if (b.slug + '.json' !== f) e('slug must match file name');
   if (!/^[a-z0-9-]+$/.test(b.slug)) e('slug must be [a-z0-9-]');
+  if (!photos[b.slug]) e('no photo in src/lib/photos.js');
   if (!SIZES.includes(b.size)) e(`size must be one of ${SIZES}`);
   if (!ACT.includes(b.activity)) e(`activity must be one of ${ACT}`);
   if (!Array.isArray(b.weightKg) || b.weightKg.length !== 2 || b.weightKg[0] >= b.weightKg[1]) e('weightKg must be [min,max]');

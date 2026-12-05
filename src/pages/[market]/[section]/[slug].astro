@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Product from '../../../components/Product.astro';
 import { markets, breeds, risks, breedUrl, fill, fillEm, formatPrice, snacksPerDay, fmtKg } from '../../../lib/data.js';
+import { photo } from '../../../lib/photos.js';
 
 export function getStaticPaths() {
   return markets.flatMap(market =>
@@ -24,6 +25,12 @@ const [min, max] = breed.weightKg;
 const vars = { name: t.name, yours: t.yours, price, min: fmtKg(min, market), max: fmtKg(max, market), snacks: snacksPerDay(breed.weightKg) };
 const alternates = markets.map(m => ({ market: m, url: breedUrl(m, breed.slug) }));
 const pains = breed.risks.map(r => ({ code: r, title: risks[r][market.code].title, text: fill(risks[r][market.code].text, vars) }));
+const hero = photo(breed.slug, 4 / 5, [520, 820, 1200]);
+const wide = photo(breed.slug, 3 / 2, [640, 960, 1400]);
+// 3 demo reviews per page, rotated by breed so neighbouring pages differ
+const bi = breeds.findIndex(b => b.slug === breed.slug);
+const reviews = [0, 1, 2].map(k => ui.reviews[(bi + k * 2) % ui.reviews.length]);
+const SWATCH = ['#5f7d3a', '#efe2c8', '#c9a46c', '#e8c3a8', '#c4462f'];
 const faq = market.faq.map(f => ({ q: fill(f.q, vars), a: fill(f.a, vars) }));
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -37,56 +44,90 @@ const jsonLd = {
 <Base market={market} title={fill(ui.metaTitle, vars)} description={fill(ui.metaDescription, vars)} alternates={alternates} page={{ breed: breed.slug, pageType: 'breed' }}>
   <section class="hero">
     <div class="wrap hero-in">
-      <div>
-        <p class="eyebrow">{t.name}</p>
+      <div class="hero-copy">
+        <p class="kicker">{fill(ui.heroKicker, vars)}</p>
         <h1 set:html={fillEm(ui.heroTitle, vars)} />
         <p class="lead">{t.intro}</p>
         <dl class="facts">
           <div><dt>{ui.weight}</dt><dd>{vars.min}–{vars.max} kg</dd></div>
           <div><dt>{ui.activityLabel}</dt><dd>{ui.activity[breed.activity]}</dd></div>
+          <div><dt>{ui.dosageTitle.split(':')[0]}</dt><dd>{vars.snacks} {ui.perDay}</dd></div>
         </dl>
-        <div class="hero-cta"><a class="btn" href="#buy">{ui.ctaBuy}</a><a class="btn ghost" href="#check">{ui.ctaLead}</a></div>
+        <div class="hero-cta"><a class="btn" href="#buy">{ui.ctaBuy}</a><a class="btn line" href="#check">{ui.ctaLead}</a></div>
+        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span>{ui.ratingLabel}</p>
       </div>
-      <Product market={market} price={price} />
+      <div class="hero-media">
+        <div class="arch">
+          {hero && <img src={hero.src} srcset={hero.srcset} sizes="(max-width: 860px) 92vw, 44vw" alt={t.name} width="820" height="1025" fetchpriority="high" />}
+        </div>
+        <Product market={market} price={price} className="pack-float" />
+        <span class="credit">{ui.photoCredit}</span>
+      </div>
     </div>
   </section>
 
   <section class="trust"><div class="wrap trust-in">
-    {ui.trust.map((t, i) => <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[i]} /></svg>{t}</div>)}
+    {ui.trust.map((t, i) => <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[i]} /></svg><span>{t}</span></div>)}
   </div></section>
 
-  <section class="wrap block">
-    <h2 set:html={fillEm(ui.painsTitle, vars)} />
+  <section class="wrap block risks">
+    <div class="risks-head">
+      <h2 set:html={fillEm(ui.painsTitle, vars)} />
+      {wide && <img class="risks-img" src={wide.src} srcset={wide.srcset} sizes="(max-width: 860px) 92vw, 38vw" alt="" loading="lazy" width="960" height="640" />}
+    </div>
     <div class="pains">
-      {pains.map((p, i) => (
-        <article class="pain" data-risk={p.code}><span class="num">{i + 1}</span><h3>{p.title}</h3><p>{p.text}</p></article>
+      {pains.map(p => (
+        <article class="pain" data-risk={p.code}><h3>{p.title}</h3><p>{p.text}</p></article>
       ))}
     </div>
   </section>
 
+  <section class="ingredients"><div class="wrap">
+    <div class="ing-head"><h2 set:html={ui.ingredientsTitle} /><p>{ui.ingredientsText}</p></div>
+    <ul class="ing-list">
+      {ui.ingredients.map((g, i) => <li><span class="swatch" style={`--c:${SWATCH[i]}`} aria-hidden="true"></span><h3>{g.name}</h3><p>{g.text}</p></li>)}
+    </ul>
+  </div></section>
+
   <section class="wrap block split" id="buy">
-    <div class="card buy">
-      <p class="eyebrow">{ui.buyEyebrow}</p>
-      <h2>{ui.productName}</h2>
-      <p>{ui.productSub}</p>
-      <p class="price" data-testid="price">{price}</p>
-      <p class="small">{ui.priceNote}</p>
-      <h3>{fill(ui.dosageTitle, vars)}</h3>
-      <p>{fill(ui.dosageText, vars)}</p>
-      <button type="button" class="btn big" data-action="checkout">{ui.ctaBuy}</button>
-      <p class="err" data-role="checkout-error" hidden>{ui.errorGeneric}</p>
+    <div class="buy">
+      <Product market={market} className="pack-buy" />
+      <div class="buy-body">
+        <p class="kicker">{ui.buyEyebrow}</p>
+        <h2>{ui.productName}</h2>
+        <p class="muted">{ui.productSub}</p>
+        <p class="price" data-testid="price">{price}</p>
+        <p class="small">{ui.priceNote}</p>
+        <ul class="ticks">{ui.buyPoints.map(b => <li>{b}</li>)}</ul>
+        <p class="dose-line"><strong>{fill(ui.dosageTitle, vars)}</strong> {fill(ui.dosageText, vars)}</p>
+        <button type="button" class="btn big" data-action="checkout">{ui.ctaBuy}</button>
+        <p class="err" data-role="checkout-error" hidden>{ui.errorGeneric}</p>
+      </div>
     </div>
-    <form class="card lead-form" id="check" data-action="lead" novalidate>
-      <p class="eyebrow">{ui.leadEyebrow}</p>
+    <form class="lead-form" id="check" data-action="lead" novalidate>
+      <p class="kicker">{ui.leadEyebrow}</p>
       <h2 set:html={fillEm(ui.leadTitle, vars)} />
       <p>{fill(ui.leadText, vars)}</p>
-      <label>{ui.leadEmail}<input type="email" name="email" required autocomplete="email" /></label>
+      <label>{ui.leadEmail}<input type="email" name="email" required autocomplete="email" placeholder="name@mail.de" /></label>
       <label class="check"><input type="checkbox" name="consent" value="1" required /> <span>{ui.leadConsent}</span></label>
-      <button type="submit" class="btn ghost">{ui.ctaLead}</button>
+      <button type="submit" class="btn amber">{ui.ctaLead}</button>
       <p class="ok" data-role="lead-ok" hidden>{ui.leadThanks}</p>
       <p class="err" data-role="lead-error" hidden>{ui.errorGeneric}</p>
     </form>
   </section>
+
+  <section class="reviews"><div class="wrap">
+    <div class="rev-head"><h2 set:html={ui.reviewsTitle} /><p class="rev-note">{ui.reviewsNote}</p></div>
+    <div class="rev-list">
+      {reviews.map(r => (
+        <figure class="review">
+          <span class="stars" aria-label="5/5">★★★★★</span>
+          <blockquote>{r.text}</blockquote>
+          <figcaption><strong>{r.name}</strong>, {r.city}<span>{fill(ui.reviewOwner, { dog: r.dog })}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div></section>
 
   <section class="band"><div class="wrap band-in">
     <div><h2 set:html={ui.howTitle} /><p>{ui.howText}</p></div>
