@@ -20,8 +20,21 @@
     var m = document.cookie.match(new RegExp('(?:^|; )' + n.replace(/[$()*+.?[\\\]^{|}]/g, '\\$&') + '=([^;]*)'));
     return m ? decodeURIComponent(m[1]) : null;
   }
+  // Cookies live on the registrable domain (.pixel-aura.si), exactly where Meta's Pixel writes _fbc/_fbp.
+  // Writing them host-only (pawvio.pixel-aura.si) creates a SECOND _fbc next to Meta's, and the browser
+  // then returns whichever comes first – that is how a stale fbclid ended up on a new click.
+  function cookieDomain() {
+    var h = location.hostname;
+    if (/^[\d.]+$/.test(h) || h.indexOf('.') === -1) return ''; // IP / localhost
+    var p = h.split('.');
+    var n = (p.length > 2 && p[p.length - 1].length === 2 && /^(co|com|org|net|ac|gov)$/.test(p[p.length - 2])) ? 3 : 2;
+    return '.' + p.slice(-n).join('.');
+  }
+  var DOMAIN = cookieDomain();
   function setCookie(n, v, days) {
-    document.cookie = n + '=' + encodeURIComponent(v) + '; Max-Age=' + Math.round(days * 86400) + '; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+    var base = n + '=' + encodeURIComponent(v) + '; Max-Age=' + Math.round(days * 86400) + '; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+    if (DOMAIN) document.cookie = n + '=; Max-Age=0; Path=/'; // drop a host-only duplicate, if any
+    document.cookie = base + (DOMAIN ? '; Domain=' + DOMAIN : '');
   }
   function uuid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
@@ -59,8 +72,10 @@
     if (l.gclid) setCookie('pv_gclid', l.gclid, 90);
     if (Object.keys(l.utm).length) setCookie('pv_utm', JSON.stringify(l.utm), 90); // last-touch attribution
     if (!l.sent) {
-      post('/track', ctx({ type: 'click', landing_url: l.url })).catch(function () {});
-      l.sent = true; ss('pv_landing', l);
+      // mark as sent only when the server stored it – a failed call is retried on the next page view
+      post('/track', ctx({ type: 'click', landing_url: l.url, fbclid: l.fbclid }))
+        .then(function () { l.sent = true; ss('pv_landing', l); })
+        .catch(function () {});
     }
     return l;
   }

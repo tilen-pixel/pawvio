@@ -138,3 +138,27 @@ test('declining consent: no _fbc, no CAPI, order still works', async ({ page, co
   expect(journey.jobs.filter((j: any) => j.channel === 'meta')).toHaveLength(0);
   expect(journey.events.map((e: any) => e.type)).not.toContain('click');
 });
+
+test('second ad click: new fbclid replaces _fbc and the click is logged with the NEW fbc', async ({ page, context }) => {
+  // Regression: on the live site a second click was logged with the first click's _fbc.
+  await page.goto('/de/rassen/boxer/?utm_source=meta&utm_campaign=first&fbclid=CLICKONE');
+  await page.getByRole('button', { name: 'Akzeptieren' }).click();
+  await expect.poll(async () => (await context.cookies()).filter(c => c.name === '_fbc').map(c => c.value)).toEqual([expect.stringMatching(/\.CLICKONE$/)]);
+  await page.goto('/de/rassen/boxer/?utm_source=meta&utm_campaign=second&fbclid=CLICKTWO');
+  await expect.poll(async () => (await context.cookies()).filter(c => c.name === '_fbc').map(c => c.value)).toEqual([expect.stringMatching(/\.CLICKTWO$/)]);
+  const vid = (await context.cookies()).find(c => c.name === 'pv_vid')!.value;
+
+  await page.goto('/admin/');
+  await page.locator('input[name="password"]').fill(ADMIN_PASSWORD);
+  await page.locator('button').click();
+  let clicks: any[] = [];
+  await expect.poll(async () => {
+    const j = await (await page.request.get(`/admin/?view=journey&visitor=${vid}&format=json`)).json();
+    clicks = j.events.filter((e: any) => e.type === 'click');
+    return clicks.length;
+  }).toBe(2);
+  expect(clicks[0].fbc).toMatch(/\.CLICKONE$/);
+  expect(clicks[1].fbc).toMatch(/\.CLICKTWO$/);
+  expect(clicks[1].utm_campaign).toBe('second');
+  for (const c of clicks) expect(c.data).not.toContain('fbc_mismatch');
+});

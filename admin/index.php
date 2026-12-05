@@ -96,13 +96,20 @@ if ($view === 'orders') {
         foreach ($jb->fetchAll() as $j) $jobsByKey[$j['event_id']][] = $j;
 
         // Consistency checks – the same thing the Playwright test asserts, visible to marketing.
-        $fbcs = array_values(array_unique(array_filter(array_column($events, 'fbc'))));
+        // A visitor can click several ads; attribution follows the LAST click, so we check from there on.
+        $lastClick = 0; $clicks = 0;
+        foreach ($events as $i => $e) if ($e['type'] === 'click') { $lastClick = $i; $clicks++; }
+        $tail = array_slice($events, $lastClick);
+        $fbcs = array_values(array_unique(array_filter(array_column($tail, 'fbc'))));
+        $tailKeys = array_filter(array_map(fn($e) => $e['type'] === 'purchase' ? $e['order_id'] : $e['event_id'], $tail));
         $capiFbcs = [];
-        foreach ($jobsByKey as $list) foreach ($list as $j) if ($j['channel'] === 'meta') { $p = json_decode($j['payload'], true); if (!empty($p['user_data']['fbc'])) $capiFbcs[] = $p['user_data']['fbc']; }
+        foreach ($tailKeys as $k) foreach ($jobsByKey[$k] ?? [] as $j) if ($j['channel'] === 'meta') { $p = json_decode($j['payload'], true); if (!empty($p['user_data']['fbc'])) $capiFbcs[] = $p['user_data']['fbc']; }
         $allFbc = array_unique(array_merge($fbcs, $capiFbcs));
         echo '<p><a href="?view=journey">← all visitors</a></p><h2>Visitor ' . $short($vid, 40) . '</h2>';
         echo '<div class="checks">';
-        echo count($allFbc) === 1 ? '<span class="b b-sent">✓ one fbc across click, lead, order and CAPI</span>' : (count($allFbc) === 0 ? '<span class="b b-pending">no fbc (no Meta click or no consent)</span>' : '<span class="b b-failed">✗ ' . count($allFbc) . ' different fbc values</span>');
+        $scope = $clicks > 1 ? ' from the last of ' . $clicks . ' ad clicks' : '';
+        echo count($allFbc) === 1 ? '<span class="b b-sent">✓ one fbc across click, lead, order and CAPI' . $h($scope) . '</span>' : (count($allFbc) === 0 ? '<span class="b b-pending">no fbc (no Meta click or no consent)</span>' : '<span class="b b-failed">✗ ' . count($allFbc) . ' different fbc values' . $h($scope) . '</span>');
+        foreach ($events as $e) if ($e['type'] === 'click' && str_contains((string) $e['data'], 'fbc_mismatch')) { echo ' <span class="b b-failed">✗ click ' . $h($e['created_at']) . ': _fbc does not match its fbclid</span>'; }
         echo '</div><ol class="timeline">';
         $icons = ['click' => '🖱', 'lead' => '✉', 'checkout' => '🛒', 'purchase' => '💳'];
         foreach ($events as $e) {
