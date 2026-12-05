@@ -77,6 +77,15 @@ Isti koraki tečejo v GitHub Actions ob vsakem pushu. Deploy na strežnik se zgo
 Audit je že ujel prave napake (prekratki meta opisi), pregled posnetkov pa slovnico (`deinen Labrador` v imenovalniku, ženski spol pri *Deutsche Dogge*).
 Prvi test v živo je v adminu pokazal **„✗ 2 different fbc values“**: Meta Pixel piše `_fbc` na `.pixel-aura.si`, naš JS pa je pisal na `pawvio.pixel-aura.si`, zato je drugi klik prebral star piškotek. Popravek + regresijski test sta v [3d1ed12](../../commit/3d1ed12). Točno za to je Customer Journey zaslon.
 
+### Test v živo (pawvio.pixel-aura.si, 5. 12. 2026)
+
+- Pravi Stripe testni nakup PV-000003: webhook `checkout.session.completed` → 200 OK, naročilo plačano.
+- Meta Test Events (TEST17013): Purchase `PV-000003` se pokaže **enkrat** – brskalnik in strežnik (CAPI, status `sent`) sta deduplicirana po `event_id`.
+- Strežniški Lead brez brskalniškega para se pokaže kot `Server` → CAPI dostava potrjena.
+- Klaviyo profil + dogodek "Gelenk-Check requested": `sent`.
+
+![Meta Test Events](docs/meta-test-events.jpg)
+
 ### Customer Journey (admin)
 
 ![Customer Journey](docs/admin-journey.png)
