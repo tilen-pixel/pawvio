@@ -4,7 +4,7 @@ Shared hosting, Apache + PHP 8.x + MySQL. No Node on the server: GitHub Actions 
 
 ## One-time setup
 
-1. **MySQL** (NEOSERV panel → Databases): create database + user. Open phpMyAdmin and import `db/schema.mysql.sql`.
+1. **MySQL** (cPanel → MySQL Databases): create database + user with ALL privileges. Tables are created automatically on the first API request (`db/schema.mysql.sql`).
 2. **Config** – copy `config.example.php` to `pawvio-config.php` in the folder *above* the subdomain's web root
    (the API looks for `../pawvio-config.php` first). Fill in:
    - `db.dsn`, `db.user`, `db.pass`

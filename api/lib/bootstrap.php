@@ -45,6 +45,12 @@ function db(): PDO
         $pdo->exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;');
         $has = $pdo->query("SELECT 1 FROM sqlite_master WHERE name='jobs'")->fetchColumn();
         if (!$has) $pdo->exec(file_get_contents(PAWVIO_ROOT . '/db/schema.sqlite.sql'));
+    } elseif (str_starts_with($dsn, 'mysql:')) {
+        // First request on a fresh database creates the tables (no phpMyAdmin step needed).
+        $has = $pdo->query("SHOW TABLES LIKE 'jobs'")->fetchColumn();
+        if (!$has) {
+            foreach (array_filter(array_map('trim', explode(';', preg_replace('/^--.*$/m', '', (string) file_get_contents(PAWVIO_ROOT . '/db/schema.mysql.sql'))))) as $stmt) $pdo->exec($stmt);
+        }
     }
     return $pdo;
 }
