@@ -141,10 +141,24 @@ if ($view === 'orders') {
             . ($j['visitor_id'] ? ' <a href="?view=journey&visitor=' . $h($j['visitor_id']) . '">journey</a>' : '') . '</td></tr>';
     }
     echo '</table>';
+} elseif ($view === 'herd') {
+    // Mini game: every sheep is a real tracking event from the last 7 days.
+    $since = gmdate('Y-m-d H:i:s', time() - 7 * 86400);
+    $st = db()->prepare('SELECT type, order_id, event_id FROM events WHERE created_at >= ? ORDER BY id DESC LIMIT 24');
+    $st->execute([$since]);
+    $sheep = array_map(fn($e) => [
+        'type' => $e['type'],
+        'label' => $e['type'] === 'purchase' && $e['order_id'] ? 'Purchase ' . $e['order_id'] : ucfirst($e['type']),
+    ], $st->fetchAll());
+    echo '<h2 class="herd-title">Sheep pen</h2><p class="mut herd-sub">Every sheep is a real tracking event from the last 7 days (click, lead, checkout, purchase). '
+        . 'You are the border collie: herd them through the gate so nothing runs around loose.</p>';
+    echo '<div id="herd" data-events="' . $h(json_encode($sheep)) . '"><canvas aria-label="Herding game"></canvas>'
+        . '<div class="herd-bar"><span data-hud></span><button type="button" data-again hidden>Play again</button></div></div>';
+    echo '<script src="/assets/herd.js?v=' . $h(substr((string) @filemtime(__DIR__ . '/../assets/herd.js'), 0, 10)) . '" defer></script>';
 }
 $body = ob_get_clean();
 $nav = '';
-foreach (['orders' => 'Orders', 'journey' => 'Customer Journey', 'jobs' => 'CAPI / Klaviyo queue'] as $k => $label) {
+foreach (['orders' => 'Orders', 'journey' => 'Customer Journey', 'jobs' => 'CAPI / Klaviyo queue', 'herd' => 'Sheep pen'] as $k => $label) {
     $nav .= '<a href="?view=' . $k . '"' . ($view === $k ? ' class="on"' : '') . '>' . $label . '</a>';
 }
 $mode = config('meta.access_token') ? (config('meta.test_event_code') ? 'Meta: test events (' . $h(config('meta.test_event_code')) . ')' : 'Meta: LIVE') : 'Meta: dry run';
@@ -166,6 +180,8 @@ function page(string $title, string $body): void
     dl{display:grid;grid-template-columns:130px 1fr;gap:2px 10px;margin:8px 0}dt{color:#7b867f}dd{margin:0}
     .job{margin-top:8px;padding:8px 10px;background:#f7efe3;border-radius:8px}pre{white-space:pre-wrap;font-size:12px;max-height:340px;overflow:auto}
     .checks{margin:6px 0 14px}.inline{display:inline;margin:0 0 12px}button{background:#2E9B5B;color:#fff;border:0;border-radius:99px;padding:6px 14px;cursor:pointer}
+    #herd{position:relative;background:#cfe2b0;border-radius:16px;overflow:hidden}#herd canvas{display:block;width:100%;touch-action:none;cursor:none}
+    .herd-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#123029;color:#e8efe9;font-weight:600}.herd-title{font:400 1.8rem Georgia,serif;margin:0 0 4px;color:#123029}.herd-sub{margin:0 0 14px;max-width:70ch}
     .login{max-width:320px;margin:15vh auto;background:#fffdf9;padding:28px;border-radius:16px;display:grid;gap:10px}.login input{padding:10px;border:1px solid #ddd;border-radius:8px}
     </style></head><body>' . $body . '</body></html>';
 }
