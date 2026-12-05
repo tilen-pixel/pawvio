@@ -1,0 +1,26 @@
+{
+  "slug": "chihuahua",
+  "size": "toy",
+  "weightKg": [
+    1.5,
+    3
+  ],
+  "activity": "medium",
+  "risks": [
+    "patella",
+    "arthritis_age",
+    "high_impact"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Chihuahua",
+      "yours": "deinen Chihuahua",
+      "intro": "Der kleinste Hund der Welt hat die feinsten Gelenke. Ein Sprung vom Sofa entspricht für ihn einem Sprung aus dem ersten Stock."
+    },
+    "it": {
+      "name": "Chihuahua",
+      "yours": "il tuo Chihuahua",
+      "intro": "Il cane più piccolo del mondo ha le articolazioni più fragili. Un salto dal divano per lui equivale a un salto dal primo piano."
+    }
+  }
+}

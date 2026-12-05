@@ -1,0 +1,26 @@
+{
+  "slug": "pudel",
+  "size": "medium",
+  "weightKg": [
+    3,
+    30
+  ],
+  "activity": "high",
+  "risks": [
+    "patella",
+    "hip_dysplasia",
+    "arthritis_age"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Pudel",
+      "yours": "deinen Pudel",
+      "intro": "Ob Toy oder Groß: Pudel sind klug, sportlich und langlebig. Je länger das Leben, desto wichtiger werden gesunde Gelenke."
+    },
+    "it": {
+      "name": "Barboncino",
+      "yours": "il tuo Barboncino",
+      "intro": "Toy o gigante: i Barboncini sono intelligenti, sportivi e longevi. Più lunga è la vita, più contano articolazioni sane."
+    }
+  }
+}

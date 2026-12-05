@@ -1,0 +1,26 @@
+{
+  "slug": "border-collie",
+  "size": "medium",
+  "weightKg": [
+    14,
+    22
+  ],
+  "activity": "high",
+  "risks": [
+    "high_impact",
+    "hip_dysplasia",
+    "arthritis_age"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Border Collie",
+      "yours": "deinen Border Collie",
+      "intro": "Der Workaholic unter den Hunden kennt kein Halbgas. Gerade sportliche Border Collies profitieren von gezielter Gelenkpflege."
+    },
+    "it": {
+      "name": "Border Collie",
+      "yours": "il tuo Border Collie",
+      "intro": "Lo stacanovista dei cani non conosce mezze misure. Proprio i Border Collie sportivi traggono vantaggio da una cura mirata delle articolazioni."
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "rhodesian-ridgeback",
+  "size": "large",
+  "weightKg": [
+    29,
+    41
+  ],
+  "activity": "high",
+  "risks": [
+    "hip_dysplasia",
+    "elbow_dysplasia",
+    "high_impact"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Rhodesian Ridgeback",
+      "yours": "deinen Ridgeback",
+      "intro": "Ausdauernder Läufer und Sprinter in einem. Der Ridgeback braucht Bewegung – und Gelenke, die beides mitmachen."
+    },
+    "it": {
+      "name": "Rhodesian Ridgeback",
+      "yours": "il tuo Ridgeback",
+      "intro": "Fondista e velocista in un solo cane. Il Ridgeback ha bisogno di movimento e di articolazioni che reggano entrambi."
+    }
+  }
+}

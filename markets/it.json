@@ -1,0 +1,179 @@
+{
+  "code": "it",
+  "locale": "it-IT",
+  "hreflang": "it-IT",
+  "country": "IT",
+  "breedsPath": "razze",
+  "thankYouPath": "grazie",
+  "price": {
+    "amount": 1990,
+    "currency": "EUR"
+  },
+  "ui": {
+    "siteTagline": "Snack per le articolazioni del cane",
+    "productName": "Pawvio Snack Articolazioni",
+    "productSub": "60 snack morbidi · cozza verde, glucosamina, collagene · confezione da 1 mese",
+    "ctaBuy": "Ordina ora",
+    "ctaLead": "Richiedi il check-up gratuito",
+    "leadTitle": "Check-up articolazioni gratuito per {yours}",
+    "leadText": "Ricevi via e-mail una breve checklist per {yours} e un consiglio personalizzato sulla dose.",
+    "leadEmail": "Il tuo indirizzo e-mail",
+    "leadConsent": "Voglio ricevere e-mail da Pawvio. Posso disiscrivermi in qualsiasi momento.",
+    "leadThanks": "Grazie! Il tuo check-up è in arrivo.",
+    "painsTitle": "Problemi articolari tipici: {name}",
+    "dosageTitle": "Dose: {name}",
+    "dosageText": "Da {min} a {max} kg: {snacks} snack al giorno.",
+    "faqTitle": "Domande frequenti",
+    "breedsIndexTitle": "Snack articolazioni per razza",
+    "breedsIndexText": "Ogni razza ha articolazioni diverse. Scegli il tuo cane.",
+    "priceNote": "IVA inclusa, spedizione gratuita",
+    "disclaimer": "Mangime complementare per cani. Non sostituisce una visita veterinaria. Progetto demo: nessun ordine reale viene evaso.",
+    "thankYouTitle": "Grazie per il tuo ordine!",
+    "thankYouText": "Numero d'ordine: {order}. Ti abbiamo inviato una conferma via e-mail.",
+    "checking": "Verifica del pagamento …",
+    "activity": {
+      "low": "bassa",
+      "medium": "media",
+      "high": "alta"
+    },
+    "weight": "Peso",
+    "activityLabel": "Attività",
+    "langName": "Italiano",
+    "metaTitle": "Snack articolazioni per {name} | Pawvio",
+    "metaDescription": "Articolazioni sane per {yours}: problemi tipici della razza, dose in base al peso e Pawvio Snack Articolazioni a {price}.",
+    "heroTitle": "Articolazioni forti per {yours}",
+    "indexMetaTitle": "Snack per le articolazioni del cane per razza | Pawvio",
+    "thankYouMetaTitle": "Grazie per il tuo ordine | Pawvio",
+    "consentText": "Usiamo cookie e il Meta Pixel per misurare la pubblicità. Sei d'accordo?",
+    "consentAccept": "Accetto",
+    "consentDecline": "Solo necessari",
+    "errorGeneric": "Qualcosa è andato storto. Riprova.",
+    "trust": [
+      "Sviluppato con veterinari",
+      "Dose semplice",
+      "Prodotto nell'UE",
+      "30 giorni soddisfatti o rimborsati"
+    ],
+    "trustTitle": "Snack di cui <em>fidarti</em>",
+    "howTitle": "Semplice <em>così</em>",
+    "howText": "Uno snack al mattino, uno alla sera, in base al peso. Niente polveri, niente dosatori, niente storie.",
+    "leadEyebrow": "Gratis",
+    "buyEyebrow": "Pawvio Snack Articolazioni",
+    "newsletterTitle": "Resta <em>aggiornato</em>",
+    "indexMetaDescription": "Snack per le articolazioni per 25 razze: problemi tipici, dose in base al peso e check-up gratuito per il tuo cane.",
+    "heroKicker": "Profilo di razza: {name}",
+    "ratingLabel": "4,8 su 5 · recensioni demo",
+    "heroPoints": [
+      "60 snack morbidi a confezione",
+      "Dose in base al peso",
+      "Spedizione gratuita"
+    ],
+    "photoCredit": "Foto: Unsplash",
+    "ingredientsTitle": "Cosa <em>contiene</em>",
+    "ingredientsText": "Cinque ingredienti che supportano il metabolismo della cartilagine. Senza zucchero, senza cereali, con pollo per il gusto.",
+    "ingredients": [
+      {
+        "name": "Cozza verde",
+        "text": "Dalla Nuova Zelanda, con omega-3 naturali."
+      },
+      {
+        "name": "Glucosamina",
+        "text": "Componente di cartilagine e liquido sinoviale."
+      },
+      {
+        "name": "Condroitina",
+        "text": "Supporta l'elasticità della cartilagine."
+      },
+      {
+        "name": "Peptidi di collagene",
+        "text": "Per tendini, legamenti e cartilagine."
+      },
+      {
+        "name": "Rosa canina",
+        "text": "Vitamina C naturale e antiossidanti."
+      }
+    ],
+    "buyPoints": [
+      "Basta per un mese (con 2 snack al giorno)",
+      "Spedizione gratuita in 2–3 giorni",
+      "30 giorni soddisfatti o rimborsati"
+    ],
+    "reviewsTitle": "Cosa dicono i <em>proprietari</em>",
+    "reviewsNote": "Recensioni di esempio: Pawvio è un negozio demo, queste opinioni sono inventate.",
+    "reviewOwner": "Cane: {dog}",
+    "reviews": [
+      {
+        "name": "Giulia M.",
+        "city": "Milano",
+        "dog": "Labrador",
+        "text": "Olivia li mangia come premietti, niente più trucchi nella ciotola. Dopo qualche settimana sale in macchina più volentieri."
+      },
+      {
+        "name": "Luca B.",
+        "city": "Bologna",
+        "dog": "Pastore tedesco",
+        "text": "Finalmente niente polveri. Due snack al mattino e basta. La dose in base al peso è scritta chiara sulla pagina."
+      },
+      {
+        "name": "Chiara R.",
+        "city": "Torino",
+        "dog": "Bassotto",
+        "text": "Il nostro Toby ha 9 anni ed è difficile col cibo. Questi li prende senza problemi, e le scale pesano un po’ meno."
+      },
+      {
+        "name": "Marco F.",
+        "city": "Verona",
+        "dog": "Golden Retriever",
+        "text": "Ordinato, arrivato in due giorni. Il check-up via e-mail era breve e davvero utile."
+      },
+      {
+        "name": "Sara L.",
+        "city": "Roma",
+        "dog": "Bulldog francese",
+        "text": "Snack piccoli, facili da dividere, senza odore forte. La mia Frenchie mi aspetta già vicino al barattolo."
+      },
+      {
+        "name": "Paolo G.",
+        "city": "Bolzano",
+        "dog": "Bovaro del Bernese",
+        "text": "Con i cani grandi conviene iniziare presto, ci ha detto la veterinaria. Pawvio si inserisce facilmente nella routine."
+      }
+    ],
+    "indexKicker": "25 razze, uno snack, la dose giusta",
+    "indexCta": "Vai alla razza",
+    "sizes": {
+      "toy": "molto piccola",
+      "small": "piccola",
+      "medium": "media",
+      "large": "grande",
+      "giant": "molto grande"
+    },
+    "thankYouNext": "Cosa succede ora",
+    "thankYouSteps": [
+      "Conferma via e-mail",
+      "Spedizione in 1–2 giorni lavorativi",
+      "Consigli per le articolazioni dopo 2 settimane"
+    ],
+    "backToBreeds": "Torna alle razze",
+    "perDay": "snack/giorno",
+    "footMeta": "© Pawvio, un progetto demo di Pixel Aura."
+  },
+  "faq": [
+    {
+      "q": "Da che età può prendere Pawvio {yours}?",
+      "a": "Dal 6° mese di vita. Per le razze grandi e giganti consigliamo di parlare della crescita con il veterinario."
+    },
+    {
+      "q": "Quanti snack al giorno per {yours}?",
+      "a": "Da {min} a {max} kg: {snacks} snack al giorno. Nelle prime due settimane anche il doppio."
+    },
+    {
+      "q": "Quando vedrò una differenza?",
+      "a": "Gli ingredienti supportano il metabolismo della cartilagine. La maggior parte dei proprietari nota un'andatura più sciolta dopo 4–6 settimane."
+    },
+    {
+      "q": "Cosa contiene?",
+      "a": "Cozza verde, glucosamina, condroitina, peptidi di collagene e rosa canina. Senza zucchero, senza cereali."
+    }
+  ]
+}

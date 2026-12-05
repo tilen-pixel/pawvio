@@ -1,0 +1,26 @@
+{
+  "slug": "australian-shepherd",
+  "size": "medium",
+  "weightKg": [
+    18,
+    29
+  ],
+  "activity": "high",
+  "risks": [
+    "high_impact",
+    "hip_dysplasia",
+    "cruciate"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Australian Shepherd",
+      "yours": "deinen Aussie",
+      "intro": "Ein Aussie will arbeiten: Agility, Hüten, Frisbee. Sein Bewegungsdrang ist sein größter Vorteil und seine größte Gelenkbelastung."
+    },
+    "it": {
+      "name": "Pastore Australiano",
+      "yours": "il tuo Aussie",
+      "intro": "L'Aussie vuole lavorare: agility, conduzione, frisbee. La sua energia è il suo pregio più grande e il carico più forte per le articolazioni."
+    }
+  }
+}

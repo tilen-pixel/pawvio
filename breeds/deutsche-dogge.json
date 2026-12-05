@@ -1,0 +1,26 @@
+{
+  "slug": "deutsche-dogge",
+  "size": "giant",
+  "weightKg": [
+    50,
+    90
+  ],
+  "activity": "medium",
+  "risks": [
+    "growth",
+    "hip_dysplasia",
+    "arthritis_age"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Deutsche Dogge",
+      "yours": "deine Dogge",
+      "intro": "Bis zu 90 kg auf langen Beinen: Bei der Dogge entscheidet sich die Gelenkgesundheit schon im Welpenalter."
+    },
+    "it": {
+      "name": "Grande Danese",
+      "yours": "il tuo Grande Danese",
+      "intro": "Fino a 90 kg su zampe lunghe: nel Grande Danese la salute delle articolazioni si decide già da cucciolo."
+    }
+  }
+}

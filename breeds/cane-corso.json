@@ -1,0 +1,26 @@
+{
+  "slug": "cane-corso",
+  "size": "giant",
+  "weightKg": [
+    40,
+    50
+  ],
+  "activity": "medium",
+  "risks": [
+    "hip_dysplasia",
+    "elbow_dysplasia",
+    "growth"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Cane Corso",
+      "yours": "deinen Cane Corso",
+      "intro": "Ein kraftvoller Wächter aus Italien. Seine Masse baut der Cane Corso schnell auf – Bänder und Knorpel brauchen etwas länger."
+    },
+    "it": {
+      "name": "Cane Corso",
+      "yours": "il tuo Cane Corso",
+      "intro": "Un potente guardiano italiano. Il Cane Corso mette su massa in fretta, legamenti e cartilagine hanno bisogno di più tempo."
+    }
+  }
+}

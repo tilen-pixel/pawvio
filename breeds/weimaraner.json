@@ -1,0 +1,26 @@
+{
+  "slug": "weimaraner",
+  "size": "large",
+  "weightKg": [
+    25,
+    40
+  ],
+  "activity": "high",
+  "risks": [
+    "hip_dysplasia",
+    "high_impact",
+    "cruciate"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Weimaraner",
+      "yours": "deinen Weimaraner",
+      "intro": "Der „graue Geist“ ist ein Jagdhund mit endloser Energie. Lange Läufe im Gelände fordern Hüfte und Knie gleichermaßen."
+    },
+    "it": {
+      "name": "Weimaraner",
+      "yours": "il tuo Weimaraner",
+      "intro": "Il „fantasma grigio“ è un cane da caccia con energia infinita. Le lunghe corse nei campi sollecitano anca e ginocchia allo stesso modo."
+    }
+  }
+}

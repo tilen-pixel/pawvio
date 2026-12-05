@@ -1,0 +1,26 @@
+{
+  "slug": "jack-russell",
+  "size": "small",
+  "weightKg": [
+    5,
+    8
+  ],
+  "activity": "high",
+  "risks": [
+    "patella",
+    "high_impact",
+    "arthritis_age"
+  ],
+  "i18n": {
+    "de": {
+      "name": "Jack Russell Terrier",
+      "yours": "deinen Jack Russell",
+      "intro": "Klein, aber mit Sprungfedern in den Beinen. Der Jack Russell landet täglich hunderte Male – auf Knien, die klein und fein sind."
+    },
+    "it": {
+      "name": "Jack Russell Terrier",
+      "yours": "il tuo Jack Russell",
+      "intro": "Piccolo ma con le molle nelle zampe. Il Jack Russell atterra centinaia di volte al giorno su ginocchia piccole e delicate."
+    }
+  }
+}
