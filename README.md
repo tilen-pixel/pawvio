@@ -67,6 +67,7 @@ Zadnji rezultati:
 ```
 ✓ 25 breeds × 2 markets (de, it) valid
 ✓ audit passed: 54 pages (50 breed pages = 25 breeds × 2 markets), hreflang reciprocal, titles unique, price format OK
+✓ second ad click: new fbclid replaces _fbc (regression from live test)
 ✓ de: fbclid → lead → purchase keeps fbc and event_id consistent
 ✓ it: fbclid → lead → purchase keeps fbc and event_id consistent
 ✓ declining consent: no _fbc, no CAPI, order still works
@@ -74,6 +75,7 @@ Zadnji rezultati:
 
 Isti koraki tečejo v GitHub Actions ob vsakem pushu. Deploy na strežnik se zgodi **samo, če vse prestane**.
 Audit je že ujel prave napake (prekratki meta opisi), pregled posnetkov pa slovnico (`deinen Labrador` v imenovalniku, ženski spol pri *Deutsche Dogge*).
+Prvi test v živo je v adminu pokazal **„✗ 2 different fbc values“**: Meta Pixel piše `_fbc` na `.pixel-aura.si`, naš JS pa je pisal na `pawvio.pixel-aura.si`, zato je drugi klik prebral star piškotek. Popravek + regresijski test sta v [3d1ed12](../../commit/3d1ed12). Točno za to je Customer Journey zaslon.
 
 ### Customer Journey (admin)
 
