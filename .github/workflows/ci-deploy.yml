@@ -1,0 +1,58 @@
+name: CI + deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: pdo_sqlite, curl }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Validate breed data
+        run: npm run validate
+      - name: Build (Astro + PHP bundle)
+        run: npm run build
+      - name: Audit all pages
+        run: npm run audit
+      - name: E2E funnel (mock Stripe, dry-run CAPI)
+        run: SITE_URL=http://127.0.0.1:8080 npm run build && npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-results, path: test-results/, retention-days: 14 }
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm run build
+      - name: Upload to NEOSERV (FTP)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: build/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          exclude: |
+            router.php
+            config.example.php
+            **/.DS_Store
+      - name: Smoke test live site
+        run: |
+          curl -fsS -o /dev/null https://pawvio.pixel-aura.si/de/rassen/labrador/
+          curl -fsS -o /dev/null https://pawvio.pixel-aura.si/it/razze/labrador/
+          test "$(curl -s -o /dev/null -w '%{http_code}' https://pawvio.pixel-aura.si/api/lib/bootstrap.php)" = "403"
