@@ -7,7 +7,7 @@ const ui = market.ui;
 const alternates = markets.map(m => ({ market: m, url: indexUrl(m) }));
 const list = [...breeds].sort((a, b) => a.i18n[market.code].name.localeCompare(b.i18n[market.code].name, market.locale));
 ---
-<Base market={market} title={ui.indexMetaTitle} description={ui.breedsIndexText} alternates={alternates} page={{ pageType: 'index' }}>
+<Base market={market} title={ui.indexMetaTitle} description={ui.indexMetaDescription} alternates={alternates} page={{ pageType: 'index' }}>
   <section class="hero"><div class="wrap"><h1>{ui.breedsIndexTitle}</h1><p class="lead">{ui.breedsIndexText}</p></div></section>
   <section class="wrap block">
     <ul class="breed-grid">

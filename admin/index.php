@@ -45,6 +45,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && hash_equals($_SESSION['csrf'] ?? ''
 $csrf = $h($_SESSION['csrf']);
 
 $view = $_GET['view'] ?? 'orders';
+
+// Machine-readable journey (used by the Playwright test, handy for debugging too).
+if ($view === 'journey' && ($_GET['format'] ?? '') === 'json' && !empty($_GET['visitor'])) {
+    $ev = db()->prepare('SELECT * FROM events WHERE visitor_id=? ORDER BY id'); $ev->execute([$_GET['visitor']]);
+    $jb = db()->prepare('SELECT id, channel, event_name, event_id, order_id, status, attempts, payload FROM jobs WHERE visitor_id=? ORDER BY id'); $jb->execute([$_GET['visitor']]);
+    $jobs = array_map(fn($j) => ['payload' => json_decode($j['payload'], true)] + $j, $jb->fetchAll());
+    $or = db()->prepare('SELECT order_id, status, amount, currency, fbc, gclid, utm, breed, market FROM orders WHERE visitor_id=? ORDER BY id'); $or->execute([$_GET['visitor']]);
+    json_out(['events' => $ev->fetchAll(), 'jobs' => $jobs, 'orders' => $or->fetchAll()]);
+}
 $badge = fn(string $s) => '<span class="b b-' . $h($s) . '">' . $h($s) . '</span>';
 $short = fn(?string $v, int $n = 18) => $v === null || $v === '' ? '<span class="mut">–</span>' : '<code title="' . $h($v) . '">' . $h(mb_strlen($v) > $n ? mb_substr($v, 0, $n) . '…' : $v) . '</code>';
 

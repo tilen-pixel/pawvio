@@ -8,7 +8,8 @@
     "preview": "php -S 127.0.0.1:8080 -t build build/router.php",
     "audit": "node scripts/audit.mjs build",
     "test:e2e": "playwright test",
-    "validate": "node scripts/validate-breeds.mjs"
+    "validate": "node scripts/validate-breeds.mjs",
+    "check": "npm run validate && npm run build && npm run audit && npm run test:e2e"
   },
   "dependencies": {
     "astro": "^7.4.14"
