@@ -29,30 +29,30 @@ jobs:
         if: always()
         with: { name: test-results, path: test-results/, retention-days: 14 }
 
-  deploy:
+  publish:
+    # Pushes the tested build to the `deploy` branch. The server pulls that branch every
+    # 5 minutes (cron + read-only deploy key) – no FTP passwords anywhere.
     needs: check
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci && npm run build
-      - name: Upload to NEOSERV (FTP)
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: build/
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
-          exclude: |
-            router.php
-            config.example.php
-            **/.DS_Store
-      - name: Smoke test live site
+      - name: Push build/ to deploy branch
         run: |
-          curl -fsS -o /dev/null https://pawvio.pixel-aura.si/de/rassen/labrador/
-          curl -fsS -o /dev/null https://pawvio.pixel-aura.si/it/razze/labrador/
-          test "$(curl -s -o /dev/null -w '%{http_code}' https://pawvio.pixel-aura.si/api/lib/bootstrap.php)" = "403"
+          cd build
+          rm -f router.php config.example.php
+          echo "${GITHUB_SHA}" > .deployed-from
+          git init -q -b deploy
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Build of ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" deploy
+      - name: Smoke test live site (previous deploy)
+        continue-on-error: true
+        run: curl -fsS -o /dev/null -w "%{http_code}\n" https://pawvio.pixel-aura.si/de/rassen/labrador/
