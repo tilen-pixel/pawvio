@@ -48,7 +48,7 @@ p{margin:0 0 1em}a{color:var(--green)}
 .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
 .trust{background:var(--bg2);border-block:1px solid var(--line)}
 .trust-in{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:22px;text-align:center;font-size:.9rem;font-weight:600;color:var(--green-d)}
-.ico{display:block;font-size:1.4rem;color:var(--orange);margin-bottom:4px}
+.ico{display:block;width:26px;height:26px;margin:0 auto 6px;fill:var(--orange)}
 .band{background:var(--green-d);color:#e8efe9}
 .band-in{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding:60px 22px}
 .band h2{color:#fff}.band h2 em{color:#f0b37a}

@@ -10,6 +10,13 @@ export function getStaticPaths() {
 }
 
 const { market, breed } = Astro.props;
+// stethoscope-ish cross, spoon, EU star, heart (simple 24px paths)
+const ICONS = [
+  'M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z',
+  'M12 2a4 5 0 0 1 4 5c0 2.4-1.5 4.3-3 4.8V22h-2V11.8C9.5 11.3 8 9.4 8 7a4 5 0 0 1 4-5z',
+  'M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.1 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z',
+  'M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z',
+];
 const t = breed.i18n[market.code];
 const ui = market.ui;
 const price = formatPrice(market);
@@ -45,7 +52,7 @@ const jsonLd = {
   </section>
 
   <section class="trust"><div class="wrap trust-in">
-    {ui.trust.map((t, i) => <div><span class="ico" aria-hidden="true">{['✚', '◔', '◎', '♥'][i]}</span>{t}</div>)}
+    {ui.trust.map((t, i) => <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[i]} /></svg>{t}</div>)}
   </div></section>
 
   <section class="wrap block">

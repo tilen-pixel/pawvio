@@ -1,38 +1,92 @@
 {
   "hip_dysplasia": {
-    "de": { "title": "Hüftdysplasie", "text": "Beim {name} ist die Hüftgelenkspfanne häufiger zu flach. Das Gelenk reibt, die Muskulatur muss mehr ausgleichen – oft sichtbar als steifer Gang nach dem Liegen." },
-    "it": { "title": "Displasia dell'anca", "text": "Nel {name} la cavità dell'anca è spesso poco profonda. L'articolazione sfrega e i muscoli devono compensare: spesso si nota un'andatura rigida dopo il riposo." }
+    "de": {
+      "title": "Hüftdysplasie",
+      "text": "Bei Rassen wie {name} ist die Hüftgelenkspfanne häufiger zu flach. Das Gelenk reibt, die Muskulatur muss mehr ausgleichen – oft sichtbar als steifer Gang nach dem Liegen."
+    },
+    "it": {
+      "title": "Displasia dell'anca",
+      "text": "In razze come {name} la cavità dell'anca è spesso poco profonda. L'articolazione sfrega e i muscoli devono compensare: spesso si nota un'andatura rigida dopo il riposo."
+    }
   },
   "elbow_dysplasia": {
-    "de": { "title": "Ellbogendysplasie", "text": "Die Vorderbeine tragen rund 60 % des Gewichts. Beim {name} zeigen sich Probleme im Ellbogen oft schon im ersten Lebensjahr als leichtes Lahmen." },
-    "it": { "title": "Displasia del gomito", "text": "Le zampe anteriori portano circa il 60 % del peso. Nel {name} i problemi al gomito compaiono spesso già nel primo anno come una leggera zoppia." }
+    "de": {
+      "title": "Ellbogendysplasie",
+      "text": "Die Vorderbeine tragen rund 60 % des Gewichts. Bei {name} zeigen sich Probleme im Ellbogen oft schon im ersten Lebensjahr als leichtes Lahmen."
+    },
+    "it": {
+      "title": "Displasia del gomito",
+      "text": "Le zampe anteriori portano circa il 60 % del peso. In razze come {name} i problemi al gomito compaiono spesso già nel primo anno come una leggera zoppia."
+    }
   },
   "cruciate": {
-    "de": { "title": "Kreuzband", "text": "Schnelle Stopps und Drehungen belasten das Knie. Ein gerissenes Kreuzband gehört beim {name} zu den häufigsten orthopädischen Problemen." },
-    "it": { "title": "Legamento crociato", "text": "Frenate e cambi di direzione sollecitano il ginocchio. La rottura del crociato è tra i problemi ortopedici più comuni nel {name}." }
+    "de": {
+      "title": "Kreuzband",
+      "text": "Schnelle Stopps und Drehungen belasten das Knie. Ein gerissenes Kreuzband gehört bei Rassen wie {name} zu den häufigsten orthopädischen Problemen."
+    },
+    "it": {
+      "title": "Legamento crociato",
+      "text": "Frenate e cambi di direzione sollecitano il ginocchio. La rottura del crociato è tra i problemi ortopedici più comuni in razze come {name}."
+    }
   },
   "patella": {
-    "de": { "title": "Patellaluxation", "text": "Die Kniescheibe springt kurz aus ihrer Führung – typisch ist das „Hüpfen“ auf drei Beinen. Kleine Rassen wie der {name} sind besonders oft betroffen." },
-    "it": { "title": "Lussazione della rotula", "text": "La rotula esce per un attimo dalla sua sede: tipico il „saltello“ su tre zampe. Le razze piccole come il {name} sono colpite spesso." }
+    "de": {
+      "title": "Patellaluxation",
+      "text": "Die Kniescheibe springt kurz aus ihrer Führung – typisch ist das „Hüpfen“ auf drei Beinen. Kleine Rassen wie {name} sind besonders oft betroffen."
+    },
+    "it": {
+      "title": "Lussazione della rotula",
+      "text": "La rotula esce per un attimo dalla sua sede: tipico il „saltello“ su tre zampe. Le razze piccole come {name} sono colpite spesso."
+    }
   },
   "ivdd": {
-    "de": { "title": "Bandscheiben", "text": "Der lange Rücken und kurze Beine verteilen die Last ungünstig. Treppen und Sprünge vom Sofa sind für den {name} eine echte Belastung." },
-    "it": { "title": "Dischi intervertebrali", "text": "Schiena lunga e zampe corte distribuiscono male il carico. Scale e salti dal divano sono un vero sforzo per il {name}." }
+    "de": {
+      "title": "Bandscheiben",
+      "text": "Der lange Rücken und kurze Beine verteilen die Last ungünstig. Treppen und Sprünge vom Sofa sind für {yours} eine echte Belastung."
+    },
+    "it": {
+      "title": "Dischi intervertebrali",
+      "text": "Schiena lunga e zampe corte distribuiscono male il carico. Scale e salti dal divano sono un vero sforzo per {yours}."
+    }
   },
   "arthritis_age": {
-    "de": { "title": "Arthrose im Alter", "text": "Ab etwa sieben Jahren wird der Knorpel dünner. Wer früh auf Bewegung und Nährstoffe achtet, hält den {name} länger mobil." },
-    "it": { "title": "Artrosi in età avanzata", "text": "Dai sette anni circa la cartilagine si assottiglia. Movimento e nutrienti giusti aiutano il {name} a restare mobile più a lungo." }
+    "de": {
+      "title": "Arthrose im Alter",
+      "text": "Ab etwa sieben Jahren wird der Knorpel dünner. Wer früh auf Bewegung und Nährstoffe achtet, hält {yours} länger mobil."
+    },
+    "it": {
+      "title": "Artrosi in età avanzata",
+      "text": "Dai sette anni circa la cartilagine si assottiglia. Movimento e nutrienti giusti aiutano {yours} a restare mobile più a lungo."
+    }
   },
   "weight_load": {
-    "de": { "title": "Übergewicht", "text": "Schon zwei Kilo zu viel bedeuten bei jedem Schritt mehr Druck auf die Gelenke. Der {name} neigt dazu, gern und viel zu fressen." },
-    "it": { "title": "Sovrappeso", "text": "Anche solo due chili in più aumentano la pressione sulle articolazioni a ogni passo. Il {name} tende a mangiare volentieri e tanto." }
+    "de": {
+      "title": "Übergewicht",
+      "text": "Schon zwei Kilo zu viel bedeuten bei jedem Schritt mehr Druck auf die Gelenke. Wer {yours} kennt, kennt auch den Blick, der immer noch einen Snack will."
+    },
+    "it": {
+      "title": "Sovrappeso",
+      "text": "Anche solo due chili in più aumentano la pressione sulle articolazioni a ogni passo. Chi ha un {name} conosce quello sguardo che chiede sempre un altro snack."
+    }
   },
   "growth": {
-    "de": { "title": "Schnelles Wachstum", "text": "Große Rassen wachsen schneller, als Knochen und Bänder nachkommen. In den ersten 18 Monaten braucht der {name} besonders gelenkschonende Bewegung." },
-    "it": { "title": "Crescita rapida", "text": "Le razze grandi crescono più in fretta di ossa e legamenti. Nei primi 18 mesi il {name} ha bisogno di un movimento che rispetti le articolazioni." }
+    "de": {
+      "title": "Schnelles Wachstum",
+      "text": "Große Rassen wachsen schneller, als Knochen und Bänder nachkommen. In den ersten 18 Monaten braucht {yours} besonders gelenkschonende Bewegung."
+    },
+    "it": {
+      "title": "Crescita rapida",
+      "text": "Le razze grandi crescono più in fretta di ossa e legamenti. Nei primi 18 mesi {yours} ha bisogno di un movimento che rispetti le articolazioni."
+    }
   },
   "high_impact": {
-    "de": { "title": "Sport und Sprünge", "text": "Agility, Frisbee, Ballspiele: Der {name} gibt immer Vollgas. Jede Landung wirkt auf Knorpel und Sehnen." },
-    "it": { "title": "Sport e salti", "text": "Agility, frisbee, palla: il {name} dà sempre il massimo. Ogni atterraggio pesa su cartilagine e tendini." }
+    "de": {
+      "title": "Sport und Sprünge",
+      "text": "Agility, Frisbee, Ballspiele: Rassen wie {name} geben immer Vollgas. Jede Landung wirkt auf Knorpel und Sehnen."
+    },
+    "it": {
+      "title": "Sport e salti",
+      "text": "Agility, frisbee, palla: razze come {name} danno sempre il massimo. Ogni atterraggio pesa su cartilagine e tendini."
+    }
   }
 }

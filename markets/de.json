@@ -64,11 +64,11 @@
   },
   "faq": [
     {
-      "q": "Ab welchem Alter kann {yours} Pawvio bekommen?",
+      "q": "Ab welchem Alter kann ich {yours} mit Pawvio füttern?",
       "a": "Ab dem 6. Lebensmonat. Bei großen und sehr großen Rassen empfehlen wir, das Wachstum mit dem Tierarzt zu besprechen."
     },
     {
-      "q": "Wie viele Snacks braucht {yours} pro Tag?",
+      "q": "Wie viele Snacks pro Tag für {yours}?",
       "a": "Bei {min}–{max} kg sind es {snacks} Snacks täglich. Die ersten zwei Wochen gerne doppelt so viel."
     },
     {
