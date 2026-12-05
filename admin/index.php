@@ -77,12 +77,17 @@ if ($view === 'orders') {
     $vid = (string) ($_GET['visitor'] ?? '');
     if ($vid === '') {
         $rows = db()->query("SELECT visitor_id, MIN(created_at) first_seen, MAX(created_at) last_seen, COUNT(*) n,
-                                    MAX(CASE WHEN type='click' THEN 1 ELSE 0 END) c, MAX(CASE WHEN type='lead' THEN 1 ELSE 0 END) l, MAX(CASE WHEN type='purchase' THEN 1 ELSE 0 END) p,
-                                    MAX(utm_campaign) campaign, MAX(breed) breed, MAX(market) market
+                                    SUM(CASE WHEN type='click' THEN 1 ELSE 0 END) c, SUM(CASE WHEN type='lead' THEN 1 ELSE 0 END) l, SUM(CASE WHEN type='purchase' THEN 1 ELSE 0 END) p,
+                                    MAX(id) last_id
                              FROM events WHERE visitor_id IS NOT NULL GROUP BY visitor_id ORDER BY last_seen DESC LIMIT 200")->fetchAll();
+        // breed / market / campaign of the visitor's LATEST event (one browser can click several ads)
+        $last = db()->prepare('SELECT market, breed, utm_campaign FROM events WHERE id=?');
+        foreach ($rows as &$r) { $last->execute([$r['last_id']]); $r += ($last->fetch() ?: []) + ['market' => '', 'breed' => '', 'utm_campaign' => '']; $r['campaign'] = $r['utm_campaign']; }
+        unset($r);
+        echo '<p class="mut">One row per browser (first-party <code>pv_vid</code> cookie, 365 days). Several ad clicks and orders from the same browser stay in one journey. Open a private window to start a new one.</p>';
         echo '<table><tr><th>Visitor</th><th>First seen</th><th>Last seen</th><th>Market</th><th>Breed</th><th>Campaign</th><th>Funnel</th><th></th></tr>';
         foreach ($rows as $r) {
-            $f = ($r['c'] ? '🖱 click ' : '') . ($r['l'] ? '✉ lead ' : '') . ($r['p'] ? '💳 purchase' : '');
+            $f = ($r['c'] ? '🖱 ' . $r['c'] . '× click ' : '') . ($r['l'] ? '✉ ' . $r['l'] . '× lead ' : '') . ($r['p'] ? '💳 ' . $r['p'] . '× purchase' : '');
             echo '<tr><td>' . $short($r['visitor_id'], 13) . '</td><td>' . $h($r['first_seen']) . '</td><td>' . $h($r['last_seen']) . '</td><td>' . $h(strtoupper((string) $r['market'])) . '</td><td>' . $h($r['breed']) . '</td><td>' . $h($r['campaign']) . '</td><td>' . $h($f) . '</td><td><a href="?view=journey&visitor=' . $h($r['visitor_id']) . '">open →</a></td></tr>';
         }
         echo '</table>';
